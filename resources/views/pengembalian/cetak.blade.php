@@ -1,11 +1,11 @@
 @php
     $kondisi = strtolower($rental->kondisi_kendaraan ?? '');
     $kondisiWarna = match(true) {
-        str_contains($kondisi, 'baik')  => ['bg' => '#E3F2F0', 'fg' => '#0B5C56'],
+        str_contains($kondisi, 'baik')  => ['bg' => '#E8F7EC', 'fg' => '#1D7A37'],
         str_contains($kondisi, 'lecet') => ['bg' => '#FEF3E2', 'fg' => '#92400E'],
         str_contains($kondisi, 'ringan') => ['bg' => '#FEF3E2', 'fg' => '#92400E'],
-        str_contains($kondisi, 'berat')  => ['bg' => '#FDECEC', 'fg' => '#B91C1C'],
-        default => ['bg' => '#F1F5F9', 'fg' => '#475569'],
+        str_contains($kondisi, 'berat')  => ['bg' => '#FEEBEA', 'fg' => '#B3261E'],
+        default => ['bg' => '#F5F5F7', 'fg' => '#6E6E73'],
     };
     $noInvoice = 'INV-RTN-' . str_pad($rental->id, 5, '0', STR_PAD_LEFT);
 @endphp
@@ -26,15 +26,15 @@
         body {
             font-family: 'DejaVu Sans', Helvetica, Arial, sans-serif;
             font-size: 12px;
-            color: #0F172A;
+            color: #1D1D1F;
             margin: 0;
         }
 
         /* ─── Top accent bar (brand strip) ─── */
         .top-bar {
             width: 100%;
-            height: 8px;
-            background: #0F766E;
+            height: 4px;
+            background: #0071E3;
         }
 
         .page-inner {
@@ -43,33 +43,35 @@
 
         .badge {
             display: inline-block;
-            background: #0F766E;
+            background: #0071E3;
             color: #ffffff;
             font-size: 9px;
             font-weight: bold;
             letter-spacing: 1.2px;
             padding: 5px 13px;
-            border-radius: 4px;
+            border-radius: 999px;
         }
         h2 {
-            color: #0F172A;
+            color: #1D1D1F;
             margin: 12px 0 2px;
             font-size: 20px;
+            font-weight: bold;
+            letter-spacing: -0.3px;
         }
-        .subtitle { color: #64748B; margin: 0 0 4px; font-weight: bold; }
+        .subtitle { color: #6E6E73; margin: 0 0 4px; font-weight: normal; }
         .invoice-no {
-            color: #0F766E;
+            color: #6E6E73;
             font-family: 'DejaVu Sans Mono', monospace;
             font-size: 11px;
-            font-weight: bold;
+            font-weight: normal;
         }
 
         .tick-rule {
-            border-top: 2px dashed #CBD5E1;
+            border-top: 1px solid #D2D2D7;
             margin: 16px 0 20px;
         }
         .plain-rule {
-            border-top: 1px solid #E2E8F0;
+            border-top: 1px solid #D2D2D7;
             margin: 6px 0 18px;
         }
 
@@ -78,39 +80,38 @@
             font-weight: bold;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            color: #64748B;
+            color: #6E6E73;
             margin: 4px 0 10px;
-            border-left: 3px solid #0F766E;
-            padding-left: 8px;
+            padding-left: 0;
         }
 
         table.info-table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
         table.info-table td { padding: 6px 0; vertical-align: top; }
-        table.info-table td.label { width: 150px; color: #64748B; }
-        table.info-table td.sep { width: 12px; color: #64748B; }
-        table.info-table td.value { color: #0F172A; font-weight: bold; }
-        table.info-table td.value-normal { color: #0F172A; font-weight: normal; }
+        table.info-table td.label { width: 150px; color: #6E6E73; }
+        table.info-table td.sep { width: 12px; color: #6E6E73; }
+        table.info-table td.value { color: #1D1D1F; font-weight: bold; }
+        table.info-table td.value-normal { color: #1D1D1F; font-weight: normal; }
 
         table.cost-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; }
         table.cost-table td { padding: 7px 0; }
-        table.cost-table td.label { width: 180px; color: #64748B; }
-        table.cost-table td.sep { width: 12px; color: #64748B; }
+        table.cost-table td.label { width: 180px; color: #6E6E73; }
+        table.cost-table td.sep { width: 12px; color: #6E6E73; }
         table.cost-table td.value {
-            color: #0F172A;
+            color: #1D1D1F;
             font-family: 'DejaVu Sans Mono', monospace;
         }
         table.cost-table td.value.is-fine {
-            color: #B91C1C;
+            color: #B3261E;
             font-weight: bold;
         }
-        table.cost-table tr.divider td { border-top: 1px solid #E2E8F0; padding-top: 12px; }
+        table.cost-table tr.divider td { border-top: 1px solid #D2D2D7; padding-top: 12px; }
 
         .pill {
             display: inline-block;
             font-size: 11px;
             font-weight: bold;
-            padding: 3px 11px;
-            border-radius: 3px;
+            padding: 3px 12px;
+            border-radius: 999px;
             background: {{ $kondisiWarna['bg'] }};
             color: {{ $kondisiWarna['fg'] }};
         }
@@ -118,56 +119,56 @@
         .total-box {
             margin-top: 16px;
             padding: 16px 18px;
-            background: #E3F2F0;
-            border: 1px solid #0F766E;
-            border-left: 5px solid #0F766E;
-            border-radius: 6px;
+            background: #F5F5F7;
+            border: 1px solid #D2D2D7;
+            border-top: 3px solid #0071E3;
+            border-radius: 12px;
         }
         .total-label {
             font-size: 10px;
             font-weight: bold;
             letter-spacing: 1.2px;
             text-transform: uppercase;
-            color: #0B5C56;
+            color: #6E6E73;
         }
         .total-value {
             display: block;
             font-family: 'DejaVu Sans Mono', monospace;
             font-size: 22px;
             font-weight: bold;
-            color: #0F172A;
+            color: #0071E3;
             margin-top: 3px;
         }
 
         .signature-table { width: 100%; border-collapse: collapse; margin-top: 42px; }
         .signature-table td { width: 50%; vertical-align: top; padding-right: 24px; }
         .signature-line {
-            border-top: 1px solid #0F172A;
+            border-top: 1px solid #1D1D1F;
             margin-top: 54px;
             padding-top: 6px;
             font-size: 10.5px;
-            color: #64748B;
+            color: #6E6E73;
         }
         .signature-role {
             font-size: 11px;
             font-weight: bold;
-            color: #0F172A;
+            color: #1D1D1F;
         }
         .signature-name-hint {
             font-size: 9.5px;
-            color: #94A3B8;
+            color: #A1A1A6;
             margin-top: 1px;
         }
 
         .footer-note {
             margin-top: 26px;
             padding-top: 12px;
-            border-top: 1px solid #E2E8F0;
+            border-top: 1px solid #D2D2D7;
             font-size: 10px;
-            color: #94A3B8;
+            color: #A1A1A6;
         }
         .footer-note .company-line {
-            color: #64748B;
+            color: #6E6E73;
             font-weight: bold;
             margin-bottom: 2px;
         }
@@ -187,7 +188,7 @@
                     <p class="subtitle">Rental Mobil Premium</p>
                     <p class="invoice-no">{{ $noInvoice }}</p>
                 </td>
-                <td align="right" valign="top" style="color:#64748B; font-family:'DejaVu Sans Mono', monospace;">
+                <td align="right" valign="top" style="color:#6E6E73; font-family:'DejaVu Sans Mono', monospace;">
                     {{ now()->format('d M Y H:i') }}
                 </td>
             </tr>

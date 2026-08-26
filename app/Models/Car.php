@@ -19,9 +19,11 @@ class Car extends Model
         'year',
         'license_plate',
         'transmission',
+        'type',
         'fuel_type',
         'capacity',
         'price_per_day',
+        'price_per_hour',   // ← BARU: harga per jam
         'status',
         'description',
         'photo',
@@ -33,9 +35,9 @@ class Car extends Model
     protected function casts(): array
     {
         return [
-            'year' => 'integer',
-            'capacity' => 'integer',
-            'price_per_day' => 'decimal:2',
+            'year'           => 'integer',
+            'capacity'       => 'integer',
+            'price_per_day'  => 'decimal:2',
         ];
     }
 
@@ -53,5 +55,13 @@ class Car extends Model
     public function scopeAvailable($query)
     {
         return $query->where('status', 'tersedia');
+    }
+
+    /**
+     * Apakah mobil ini mendukung sewa per jam?
+     */
+    public function supportsHourlyRental(): bool
+    {
+        return $this->price_per_hour !== null && $this->price_per_hour > 0;
     }
 }

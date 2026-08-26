@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0F172A">
-    <meta name="description" content="Admin Dashboard - Rental Mobil Premium">
-    <title>@yield('title', 'Dashboard') — Admin Rental Mobil</title>
+    <meta name="theme-color" content="#FBFBFD">
+    <meta name="description" content="Admin Dashboard - DriveX Rental Mobil Premium">
+    <title>@yield('title', 'Dashboard') — DriveX Admin</title>
 
     <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -15,60 +15,64 @@
     <link href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         /* ═══════════════════════════════════════════════
-           DESIGN TOKENS
+           DESIGN TOKENS — apple.com style
+           Flat, whitespace lapang, 1 aksen warna (biru Apple),
+           tanpa gradient/shadow berwarna berlebihan.
         ═══════════════════════════════════════════════ */
         :root {
-            /* Brand */
-            --orange:        #0F766E;
-            --orange-deep:   #115E59;
-            --orange-light:  rgba(15,118,110,.12);
-            --orange-glow:   rgba(15,118,110,.35);
-            --navy:          #0F172A;
-            --navy-2:        #134E4A;
-            --navy-soft:     #475569;
-            --navy-muted:    #64748B;
+            /* Brand (nama var --orange dipertahankan agar kompatibel
+               dengan halaman lain, nilainya biru Apple) */
+            --orange:        #0071E3;
+            --orange-deep:   #0058B0;
+            --orange-light:  rgba(0,113,227,.10);
+            --orange-glow:   rgba(0,113,227,.28);
+            --navy:          #1D1D1F;
+            --navy-2:        #1D1D1F;
+            --navy-soft:     #6E6E73;
+            --navy-muted:    #86868B;
 
-            /* Surface */
-            --bg:            #F8FAFC;
+            /* Surface — netral ala macOS/iOS (putih pucat, hairline border) */
+            --bg:            #FBFBFD;
             --surface:       #FFFFFF;
-            --surface-2:     #F1F5F9;
-            --border:        #E2E8F0;
-            --border-soft:   rgba(226,232,240,.6);
+            --surface-2:     #F5F5F7;
+            --border:        #E8E8ED;
+            --border-soft:   rgba(0,0,0,.06);
 
-            /* Semantic */
-            --success:       #10B981;
-            --success-light: rgba(16,185,129,.12);
-            --danger:        #EF4444;
-            --danger-light:  rgba(239,68,68,.12);
-            --info:          #3B82F6;
-            --info-light:    rgba(59,130,246,.12);
-            --warning:       #F59E0B;
-            --warning-light: rgba(245,158,11,.12);
+            /* Semantic — dipakai soft/pastel */
+            --success:       #34C759;
+            --success-light: rgba(52,199,89,.12);
+            --danger:        #FF3B30;
+            --danger-light:  rgba(255,59,48,.10);
+            --info:          #0A84FF;
+            --info-light:    rgba(10,132,255,.10);
+            --warning:       #FF9F0A;
+            --warning-light: rgba(255,159,10,.12);
 
-            /* Typography */
-            --font-display:  'Sora', 'Plus Jakarta Sans', sans-serif;
-            --font-body:     'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+            /* Typography — SF Pro sebagai prioritas utama */
+            --font-display:  -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
+            --font-body:     -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans', 'Helvetica Neue', sans-serif;
 
             /* Layout */
-            --sidebar-w:     260px;
+            --sidebar-w:     248px;
+            --sidebar-w-collapsed: 76px;
             --topbar-h:      64px;
             --radius-xl:     20px;
             --radius-lg:     16px;
             --radius-md:     12px;
-            --radius-sm:     8px;
+            --radius-sm:     9px;
 
-            /* Shadows */
-            --shadow-xs:  0 1px 3px rgba(15,27,54,.06);
-            --shadow-sm:  0 4px 12px rgba(15,27,54,.08);
-            --shadow-md:  0 8px 24px rgba(15,27,54,.12);
-            --shadow-lg:  0 20px 48px rgba(15,27,54,.16);
-            --shadow-xl:  0 32px 72px rgba(15,27,54,.22);
-            --shadow-orange: 0 8px 24px -4px rgba(15,118,110,.4);
-            --shadow-navy:   0 8px 24px -4px rgba(15,27,54,.4);
+            /* Shadow — nyaris tak kelihatan, flat ala apple.com */
+            --shadow-xs:  none;
+            --shadow-sm:  0 1px 2px rgba(0,0,0,.04);
+            --shadow-md:  0 1px 3px rgba(0,0,0,.05);
+            --shadow-lg:  0 8px 24px rgba(0,0,0,.08);
+            --shadow-xl:  0 16px 40px rgba(0,0,0,.10);
+            --shadow-orange: none;
+            --shadow-navy:   none;
 
             /* Transitions */
             --ease:    cubic-bezier(.4,0,.2,1);
@@ -80,53 +84,47 @@
 
         /* Dark Mode Tokens */
         [data-theme="dark"] {
-            --bg:         #0B1120;
-            --surface:    #111827;
-            --surface-2:  #1F2937;
-            --border:     #2D3748;
-            --border-soft: rgba(45,55,72,.6);
-            --navy:        #E2E8F0;
-            --navy-soft:   #9BA8C4;
-            --navy-muted:  #94A3B8;
+            --bg:         #000000;
+            --surface:    #1C1C1E;
+            --surface-2:  #2C2C2E;
+            --border:     #3A3A3C;
+            --border-soft: rgba(255,255,255,.08);
+            --navy:        #F5F5F7;
+            --navy-soft:   #AEAEB2;
+            --navy-muted:  #8E8E93;
         }
 
-        /* --navy doubles as the sidebar's fixed brand color (see .sidebar background
-           below) — pin it back to the dark value inside the sidebar so the above
-           dark-mode override only affects page text, never the sidebar itself. */
-        .sidebar { --navy: #0F172A; }
+        .sidebar { --navy: #1D1D1F; }
 
-        /* Bootstrap tables/DataTables carry their own color variables that our
-           data-theme attribute doesn't touch by default, so tables stayed white
-           in dark mode. Neutralize them here. */
         [data-theme="dark"] .table,
         [data-theme="dark"] .dataTables_wrapper {
             --bs-table-bg:            transparent;
             --bs-table-striped-bg:    rgba(255,255,255,.03);
             --bs-table-striped-color: inherit;
-            --bs-table-hover-bg:      rgba(255,255,255,.05);
+            --bs-table-hover-bg:      rgba(255,255,255,.04);
             --bs-table-hover-color:   inherit;
             --bs-border-color:       var(--border);
             color: var(--navy);
         }
 
         [data-theme="dark"] .breadcrumb-pill {
-            background: rgba(20,184,166,.18);
-            color: #5EEAD4;
+            background: rgba(64,156,255,.16);
+            color: #409CFF;
         }
 
-        [data-theme="dark"] .status-menunggu      { background: rgba(148,163,184,.16); color: #CBD5E1; }
-        [data-theme="dark"] .status-diproses       { background: rgba(59,130,246,.18); color: #93C5FD; }
+        [data-theme="dark"] .status-menunggu      { background: rgba(174,174,178,.16); color: #D1D1D6; }
+        [data-theme="dark"] .status-diproses       { background: rgba(10,132,255,.16); color: #7BB6FF; }
         [data-theme="dark"] .status-sedang_disewa,
-        [data-theme="dark"] .badge-disewa          { background: rgba(15,118,110,.22); color: #5EEAD4; }
+        [data-theme="dark"] .badge-disewa          { background: rgba(0,113,227,.22); color: #409CFF; }
         [data-theme="dark"] .status-selesai,
-        [data-theme="dark"] .badge-tersedia        { background: rgba(16,185,129,.18); color: #6EE7B7; }
+        [data-theme="dark"] .badge-tersedia        { background: rgba(52,199,89,.16); color: #6FE79A; }
         [data-theme="dark"] .status-dibatalkan,
-        [data-theme="dark"] .badge-maintenance     { background: rgba(239,68,68,.18); color: #FCA5A5; }
+        [data-theme="dark"] .badge-maintenance     { background: rgba(255,59,48,.16); color: #FF8079; }
 
         [data-theme="dark"] .dataTables_wrapper .dataTables_filter input,
         [data-theme="dark"] .dataTables_wrapper .dataTables_length select,
         [data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button {
-            border-color: #3E4C63;
+            border-color: var(--border);
         }
         [data-theme="dark"] .dataTables_wrapper .dataTables_filter input::placeholder {
             color: var(--navy-muted);
@@ -137,7 +135,7 @@
             box-shadow: 0 0 0 3px var(--orange-light);
         }
         [data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled) {
-            color: #5EEAD4 !important;
+            color: #409CFF !important;
         }
         [data-theme="dark"] .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
             color: var(--navy-muted) !important;
@@ -149,47 +147,41 @@
         }
 
         /* ═══════════════════════════════════════════════
-           BOOTSTRAP PAGINATION (Laravel ->links(), separate
-           from the DataTables pagination styled above)
+           BOOTSTRAP PAGINATION — pill flat
         ═══════════════════════════════════════════════ */
         .pagination { gap: 4px; }
 
         .pagination .page-link {
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm) !important;
+            border: none;
+            border-radius: 999px !important;
             margin-left: 0;
-            padding: 5px 11px;
+            padding: 6px 13px;
             font-size: 13px;
             color: var(--navy);
-            background: var(--surface);
+            background: var(--surface-2);
             transition: all var(--t-fast) var(--ease);
         }
 
         .pagination .page-item.active .page-link {
-            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
-            border-color: var(--orange-deep);
+            background: var(--orange);
             color: #fff;
         }
 
         .pagination .page-item.disabled .page-link {
             color: var(--navy-muted);
-            background: var(--surface-2);
+            background: transparent;
         }
 
         .pagination .page-link:hover:not(.disabled) {
             background: var(--orange-light);
-            border-color: var(--orange);
             color: var(--orange-deep);
         }
 
-        [data-theme="dark"] .pagination .page-link {
-            border-color: #3E4C63;
-        }
         [data-theme="dark"] .pagination .page-item.disabled .page-link {
             opacity: .6;
         }
         [data-theme="dark"] .pagination .page-link:hover:not(.disabled) {
-            color: #5EEAD4 !important;
+            color: #409CFF !important;
         }
 
         /* ═══════════════════════════════════════════════
@@ -204,13 +196,43 @@
             background: var(--bg);
             color: var(--navy);
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
             transition: background var(--t-mid) var(--ease), color var(--t-mid) var(--ease);
         }
 
-        [data-theme="dark"] body { color: #E2E8F0; }
+        [data-theme="dark"] body { color: #F5F5F7; }
 
         a { text-decoration: none; }
         img { display: block; }
+
+        /* Skip to content */
+        .skip-link {
+            position: absolute;
+            top: -48px;
+            left: 12px;
+            background: var(--orange);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            z-index: 2000;
+            transition: top var(--t-fast) var(--ease);
+        }
+        .skip-link:focus { top: 12px; color: #fff; }
+
+        /* Top loading bar — sangat tipis, khas Safari */
+        .route-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            width: 0%;
+            background: var(--orange);
+            z-index: 2100;
+            transition: width .25s var(--ease), opacity .3s var(--ease);
+            opacity: 0;
+        }
+        .route-progress.is-active { opacity: 1; }
 
         /* ═══════════════════════════════════════════════
            LAYOUT SHELL
@@ -221,89 +243,85 @@
         }
 
         /* ═══════════════════════════════════════════════
-           SIDEBAR
+           SIDEBAR — putih bersih, hairline border, flat
         ═══════════════════════════════════════════════ */
         .sidebar {
             width: var(--sidebar-w);
             flex-shrink: 0;
-            background: linear-gradient(160deg, var(--navy) 0%, var(--navy-2) 100%);
+            background: var(--surface);
+            border-right: 1px solid var(--border);
             position: sticky;
             top: 0;
             height: 100vh;
             overflow-y: auto;
             overflow-x: hidden;
             z-index: 1040;
-            transition: transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease);
+            transition: width var(--t-mid) var(--ease), transform var(--t-mid) var(--ease), box-shadow var(--t-mid) var(--ease);
             display: flex;
             flex-direction: column;
             scrollbar-width: thin;
-            scrollbar-color: rgba(255,255,255,.1) transparent;
+            scrollbar-color: rgba(0,0,0,.12) transparent;
         }
 
         .sidebar::-webkit-scrollbar { width: 4px; }
         .sidebar::-webkit-scrollbar-track { background: transparent; }
-        .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 4px; }
+        .sidebar::-webkit-scrollbar-thumb { background: rgba(0,0,0,.12); border-radius: 4px; }
 
-        /* Brand */
+        [data-theme="dark"] .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); }
+
+        /* Brand — logo flat solid, tanpa gradient/shadow berwarna */
         .sidebar-brand {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 24px 20px 20px;
-            color: #fff;
+            padding: 26px 22px 22px;
+            color: var(--navy);
             font-family: var(--font-display);
-            font-weight: 800;
+            font-weight: 700;
             font-size: 17px;
             letter-spacing: -.02em;
-            border-bottom: 1px solid rgba(255,255,255,.08);
         }
 
         .brand-logo {
-            width: 40px;
-            height: 40px;
-            border-radius: var(--radius-md);
-            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            background: var(--orange);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 18px;
+            font-size: 16px;
             color: #fff;
-            box-shadow: var(--shadow-orange);
+            box-shadow: none;
             flex-shrink: 0;
             position: relative;
             overflow: hidden;
         }
 
-        .brand-logo::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,.25) 0%, transparent 60%);
-        }
+        .brand-logo::after { content: none; }
 
         .brand-text span {
             display: block;
             font-size: 10px;
             font-weight: 500;
-            color: rgba(255,255,255,.5);
-            letter-spacing: .05em;
+            color: var(--navy-muted);
+            letter-spacing: .04em;
             text-transform: uppercase;
             margin-top: 1px;
         }
 
         /* Nav Section */
         .sidebar-section {
-            padding: 20px 12px 8px;
-            flex: 1;
+            padding: 18px 14px 6px;
         }
 
         .sidebar-section-label {
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: .08em;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: .05em;
             text-transform: uppercase;
-            color: rgba(255,255,255,.35);
-            padding: 0 8px;
+            color: var(--navy-muted);
+            padding: 0 10px;
             margin-bottom: 8px;
         }
 
@@ -313,16 +331,16 @@
             margin: 0;
             display: flex;
             flex-direction: column;
-            gap: 2px;
+            gap: 3px;
         }
 
         .sidebar-nav .nav-link {
             display: flex;
             align-items: center;
-            gap: 10px;
-            padding: 10px 12px;
-            border-radius: var(--radius-md);
-            color: rgba(255,255,255,.6);
+            gap: 11px;
+            padding: 9px 12px;
+            border-radius: 999px;
+            color: var(--navy-soft);
             font-size: 13.5px;
             font-weight: 500;
             transition: all var(--t-fast) var(--ease);
@@ -331,51 +349,37 @@
         }
 
         .sidebar-nav .nav-link .nav-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: var(--radius-sm);
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 15px;
             flex-shrink: 0;
-            background: rgba(255,255,255,.06);
+            background: transparent;
+            color: var(--navy-muted);
             transition: all var(--t-fast) var(--ease);
         }
 
         .sidebar-nav .nav-link:hover {
-            color: #fff;
-            background: rgba(255,255,255,.08);
-        }
-
-        .sidebar-nav .nav-link:hover .nav-icon {
-            background: rgba(255,255,255,.12);
+            color: var(--navy);
+            background: var(--surface-2);
         }
 
         .sidebar-nav .nav-link.active {
-            color: #fff;
-            background: linear-gradient(135deg, rgba(15,118,110,.25) 0%, rgba(15,118,110,.12) 100%);
+            color: var(--orange-deep);
+            background: var(--orange-light);
             font-weight: 600;
         }
 
         .sidebar-nav .nav-link.active .nav-icon {
-            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
-            box-shadow: 0 4px 12px rgba(15,118,110,.4);
-            color: #fff;
+            color: var(--orange-deep);
         }
 
-        .sidebar-nav .nav-link.active::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 20%;
-            height: 60%;
-            width: 3px;
-            background: var(--orange);
-            border-radius: 0 4px 4px 0;
-        }
+        [data-theme="dark"] .sidebar-nav .nav-link.active { color: #409CFF; }
+        [data-theme="dark"] .sidebar-nav .nav-link.active .nav-icon { color: #409CFF; }
 
-        /* Badge in nav */
         .nav-badge {
             margin-left: auto;
             background: var(--orange);
@@ -387,38 +391,115 @@
             line-height: 1.4;
         }
 
+        /* Sidebar user card — flat, tanpa border tebal */
+        .sidebar-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            margin: 0 12px 8px;
+            border-radius: var(--radius-md);
+            background: var(--surface-2);
+        }
+
+        .sidebar-user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 999px;
+            background: var(--orange);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12.5px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .sidebar-user-name {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.3;
+        }
+
+        .sidebar-user-role {
+            font-size: 10.5px;
+            color: var(--navy-muted);
+        }
+
         /* Bottom section */
         .sidebar-footer {
-            padding: 12px;
-            border-top: 1px solid rgba(255,255,255,.08);
+            padding: 14px;
             margin-top: auto;
         }
 
         .sidebar-footer .nav-link {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 11px;
             padding: 9px 12px;
-            border-radius: var(--radius-md);
-            color: rgba(255,255,255,.5);
+            border-radius: 999px;
+            color: var(--navy-soft);
             font-size: 13px;
             font-weight: 500;
             transition: all var(--t-fast) var(--ease);
         }
 
         .sidebar-footer .nav-link:hover {
-            color: rgba(255,255,255,.85);
-            background: rgba(255,255,255,.07);
+            color: var(--navy);
+            background: var(--surface-2);
         }
 
-        /* Separator line */
         .sidebar-divider {
             height: 1px;
-            background: rgba(255,255,255,.08);
-            margin: 10px 0;
+            background: var(--border);
+            margin: 8px 4px;
         }
 
-        /* Mobile off-canvas */
+        /* Dark mode toggle sebagai switch pill khas iOS */
+        .ios-switch-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border-radius: 999px;
+            color: var(--navy-soft);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--t-fast) var(--ease);
+        }
+        .ios-switch-row:hover { background: var(--surface-2); color: var(--navy); }
+
+        .ios-switch-row .row-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .ios-switch {
+            width: 40px;
+            height: 24px;
+            border-radius: 999px;
+            background: var(--border);
+            position: relative;
+            flex-shrink: 0;
+            transition: background var(--t-fast) var(--ease);
+        }
+        .ios-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px; left: 2px;
+            width: 20px; height: 20px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 0 1px 3px rgba(0,0,0,.25);
+            transition: transform var(--t-fast) var(--ease);
+        }
+        [data-theme="dark"] .ios-switch { background: var(--orange); }
+        [data-theme="dark"] .ios-switch::after { transform: translateX(16px); }
+
         @media (max-width: 991.98px) {
             .sidebar {
                 position: fixed;
@@ -432,13 +513,12 @@
             }
         }
 
-        /* Backdrop */
         .sidebar-backdrop {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(11,17,32,.55);
-            backdrop-filter: blur(4px);
+            background: rgba(0,0,0,.4);
+            backdrop-filter: blur(6px);
             z-index: 1035;
             transition: opacity var(--t-mid) var(--ease);
         }
@@ -455,32 +535,36 @@
         }
 
         /* ═══════════════════════════════════════════════
-           TOPBAR
+           TOPBAR — kaca buram, hairline, tanpa shadow tegas
         ═══════════════════════════════════════════════ */
         .topbar {
             height: var(--topbar-h);
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
+            background: rgba(251,251,253,.82);
+            border-bottom: 1px solid transparent;
             display: flex;
             align-items: center;
-            padding: 0 24px;
+            padding: 0 32px;
             gap: 16px;
             position: sticky;
             top: 0;
             z-index: 1020;
-            box-shadow: var(--shadow-xs);
-            backdrop-filter: blur(12px);
-            transition: background var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            transition: border-color var(--t-mid) var(--ease), background var(--t-mid) var(--ease);
         }
+
+        [data-theme="dark"] .topbar { background: rgba(0,0,0,.72); }
+
+        .topbar.is-scrolled { border-bottom-color: var(--border); }
 
         .topbar-toggle {
             display: none;
             align-items: center;
             justify-content: center;
-            width: 38px;
-            height: 38px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 999px;
             background: var(--surface-2);
             color: var(--navy);
             font-size: 18px;
@@ -491,8 +575,7 @@
 
         .topbar-toggle:hover {
             background: var(--orange-light);
-            border-color: var(--orange);
-            color: var(--orange);
+            color: var(--orange-deep);
         }
 
         @media (max-width: 991.98px) {
@@ -501,39 +584,53 @@
 
         .topbar-breadcrumb {
             display: flex;
-            align-items: center;
-            gap: 6px;
+            flex-direction: column;
+            gap: 1px;
             flex: 1;
+            min-width: 0;
         }
+
+        .breadcrumb-trail {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--navy-muted);
+            font-weight: 500;
+        }
+
+        .breadcrumb-trail a { color: var(--navy-muted); }
+        .breadcrumb-trail a:hover { color: var(--orange); }
 
         .topbar-page-title {
             font-family: var(--font-display);
-            font-weight: 700;
+            font-weight: 600;
             font-size: 16px;
             color: var(--navy);
             margin: 0;
+            letter-spacing: -.01em;
         }
 
-        [data-theme="dark"] .topbar-page-title { color: #E2E8F0; }
+        [data-theme="dark"] .topbar-page-title { color: #F5F5F7; }
 
         .topbar-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             margin-left: auto;
         }
 
         .topbar-btn {
-            width: 38px;
-            height: 38px;
-            border: 1px solid var(--border);
-            border-radius: var(--radius-sm);
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 999px;
             background: var(--surface-2);
             color: var(--navy-soft);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 16px;
+            font-size: 15px;
             cursor: pointer;
             transition: all var(--t-fast) var(--ease);
             position: relative;
@@ -541,14 +638,12 @@
 
         .topbar-btn:hover {
             background: var(--orange-light);
-            border-color: var(--orange);
-            color: var(--orange);
+            color: var(--orange-deep);
         }
 
         [data-theme="dark"] .topbar-btn {
-            color: #9BA8C4;
-            background: #1F2937;
-            border-color: #2D3748;
+            color: #AEAEB2;
+            background: var(--surface-2);
         }
 
         .topbar-btn .notif-dot {
@@ -562,42 +657,105 @@
             border: 2px solid var(--surface);
         }
 
+        .topbar-avatar-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 4px 10px 4px 4px;
+            border-radius: 999px;
+            transition: background var(--t-fast) var(--ease);
+        }
+
+        .topbar-avatar-btn:hover { background: var(--surface-2); }
+
         .topbar-avatar {
-            width: 36px;
-            height: 36px;
-            border-radius: var(--radius-sm);
-            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            background: var(--orange);
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(15,118,110,.3);
+            flex-shrink: 0;
+        }
+
+        .topbar-avatar-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+            display: none;
+        }
+
+        @media (min-width: 576px) {
+            .topbar-avatar-label { display: inline-flex; align-items: center; gap: 4px; }
+        }
+
+        .dropdown-menu {
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            padding: 6px;
+            font-size: 13.5px;
+        }
+
+        .dropdown-menu .dropdown-item {
+            border-radius: var(--radius-sm);
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--navy);
+        }
+
+        .dropdown-menu .dropdown-item:hover,
+        .dropdown-menu .dropdown-item:focus {
+            background: var(--orange-light);
+            color: var(--orange-deep);
+        }
+
+        .dropdown-menu .dropdown-item.text-danger:hover { background: var(--danger-light); color: var(--danger); }
+
+        .dropdown-header-custom {
+            padding: 8px 10px 4px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--navy-muted);
+        }
+
+        .notif-empty {
+            padding: 20px 14px;
+            text-align: center;
+            color: var(--navy-muted);
+            font-size: 12.5px;
         }
 
         /* ═══════════════════════════════════════════════
-           PAGE CONTENT
+           PAGE CONTENT — whitespace lebih lega
         ═══════════════════════════════════════════════ */
         .page-content {
             flex: 1;
-            padding: 28px 28px 40px;
+            padding: 44px 44px 56px;
         }
 
         @media (max-width: 768px) {
-            .page-content { padding: 20px 16px 32px; }
+            .page-content { padding: 24px 20px 40px; }
         }
 
         /* ═══════════════════════════════════════════════
-           CARDS — Global
+           CARDS — Global, hairline border, flat (tanpa shadow)
         ═══════════════════════════════════════════════ */
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius-xl);
-            box-shadow: var(--shadow-sm);
-            transition: all var(--t-mid) var(--ease);
+            box-shadow: none;
+            transition: border-color var(--t-mid) var(--ease);
         }
 
         [data-theme="dark"] .card {
@@ -606,19 +764,19 @@
         }
 
         /* ═══════════════════════════════════════════════
-           GLOBAL STAT BADGES
+           GLOBAL STAT BADGES — pastel, teks gelap
         ═══════════════════════════════════════════════ */
         .status-pill {
             font-weight: 600;
             font-size: .72rem;
-            padding: .3rem .75rem;
+            padding: .32rem .78rem;
             border-radius: 999px;
             display: inline-block;
         }
-        .status-menunggu     { background: #F1F5F9; color: #64748B; }
-        .status-diproses     { background: #EFF6FF; color: #2563EB; }
+        .status-menunggu     { background: var(--surface-2); color: var(--navy-soft); }
+        .status-diproses     { background: var(--info-light); color: #0A66CC; }
         .status-sedang_disewa{ background: var(--orange-light); color: var(--orange-deep); }
-        .status-selesai      { background: rgba(16,185,129,.12); color: #059669; }
+        .status-selesai      { background: var(--success-light); color: #1E9E4E; }
         .status-dibatalkan   { background: var(--danger-light); color: var(--danger); }
 
         /* ═══════════════════════════════════════════════
@@ -626,40 +784,39 @@
         ═══════════════════════════════════════════════ */
         .dataTables_wrapper .dataTables_filter input,
         .dataTables_wrapper .dataTables_length select {
-            border: 1.5px solid var(--border);
-            border-radius: var(--radius-sm);
-            padding: 6px 10px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 14px;
             font-size: 13px;
             color: var(--navy);
-            background: var(--surface);
+            background: var(--surface-2);
             outline: none;
-            transition: border-color var(--t-fast) var(--ease);
+            transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
         }
 
         .dataTables_wrapper .dataTables_filter input:focus {
             border-color: var(--orange);
+            background: var(--surface);
             box-shadow: 0 0 0 3px var(--orange-light);
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button {
-            border-radius: var(--radius-sm) !important;
-            border: 1px solid var(--border) !important;
+            border-radius: 999px !important;
+            border: none !important;
             margin-left: 3px;
-            padding: 5px 11px !important;
+            padding: 6px 13px !important;
             font-size: 13px;
             color: var(--navy) !important;
-            background: var(--surface) !important;
+            background: var(--surface-2) !important;
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button.current {
-            background: linear-gradient(135deg, var(--orange), var(--orange-deep)) !important;
-            border-color: var(--orange-deep) !important;
+            background: var(--orange) !important;
             color: #fff !important;
         }
 
         .dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled) {
             background: var(--orange-light) !important;
-            border-color: var(--orange) !important;
             color: var(--orange-deep) !important;
         }
 
@@ -671,41 +828,41 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: .04em;
-            color: var(--navy-soft);
-            background: var(--surface-2);
+            color: var(--navy-muted);
+            background: transparent;
             border-bottom: 1px solid var(--border) !important;
-            padding: 12px 16px !important;
+            padding: 14px 18px !important;
             white-space: nowrap;
         }
 
         .table tbody td {
-            padding: 12px 16px !important;
+            padding: 15px 18px !important;
             vertical-align: middle;
             font-size: 13.5px;
             border-bottom: 1px solid var(--border) !important;
             color: var(--navy);
         }
 
-        [data-theme="dark"] .table thead th { background: #1F2937; color: #9BA8C4; }
-        [data-theme="dark"] .table tbody td { color: #D1D9EF; }
+        [data-theme="dark"] .table thead th { color: var(--navy-muted); }
+        [data-theme="dark"] .table tbody td { color: #E5E5E7; }
 
         .table-hover > tbody > tr:hover > * {
-            background: rgba(15,118,110,.04);
+            background: var(--surface-2);
         }
 
         /* ═══════════════════════════════════════════════
-           BUTTON GLOBALS
+           BUTTON GLOBALS — flat solid, hover opacity
         ═══════════════════════════════════════════════ */
         .btn-orange {
-            background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+            background: var(--orange);
             border: none;
             color: #fff;
-            font-weight: 700;
-            border-radius: var(--radius-md);
-            padding: 10px 20px;
+            font-weight: 600;
+            border-radius: 999px;
+            padding: 10px 22px;
             font-size: 13.5px;
-            box-shadow: var(--shadow-orange);
-            transition: all var(--t-fast) var(--ease);
+            box-shadow: none;
+            transition: opacity var(--t-fast) var(--ease);
             display: inline-flex;
             align-items: center;
             gap: 7px;
@@ -713,12 +870,11 @@
 
         .btn-orange:hover {
             color: #fff;
-            transform: translateY(-1px);
-            box-shadow: 0 12px 28px -4px rgba(15,118,110,.5);
-            filter: brightness(1.05);
+            background: var(--orange);
+            opacity: .85;
         }
 
-        .btn-orange:active { transform: translateY(0); }
+        .btn-orange:active { opacity: 1; }
 
         /* ═══════════════════════════════════════════════
            LOADING SKELETON
@@ -749,7 +905,7 @@
            FADE-IN ANIMATION
         ═══════════════════════════════════════════════ */
         @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(16px); }
+            from { opacity: 0; transform: translateY(12px); }
             to   { opacity: 1; transform: translateY(0); }
         }
 
@@ -763,14 +919,9 @@
         }
 
         /* ═══════════════════════════════════════════════
-           DARK MODE BUTTON
-        ═══════════════════════════════════════════════ */
-        #darkModeToggle { cursor: pointer; }
-
-        /* ═══════════════════════════════════════════════
            BADGE STATUS GLOBAL
         ═══════════════════════════════════════════════ */
-        .badge-tersedia   { background: rgba(16,185,129,.12); color: #059669; }
+        .badge-tersedia   { background: var(--success-light); color: #1E9E4E; }
         .badge-disewa     { background: var(--orange-light); color: var(--orange-deep); }
         .badge-maintenance{ background: var(--danger-light); color: var(--danger); }
 
@@ -783,19 +934,19 @@
             justify-content: space-between;
             gap: 16px;
             flex-wrap: wrap;
-            margin-bottom: 24px;
+            margin-bottom: 32px;
         }
 
         .page-header-title {
             font-family: var(--font-display);
-            font-size: 22px;
+            font-size: 26px;
             font-weight: 700;
             color: var(--navy);
             margin: 0;
             letter-spacing: -.02em;
         }
 
-        [data-theme="dark"] .page-header-title { color: #E2E8F0; }
+        [data-theme="dark"] .page-header-title { color: #F5F5F7; }
 
         .page-header-sub {
             font-size: 13.5px;
@@ -825,6 +976,9 @@
 </head>
 
 <body>
+    <a href="#mainContent" class="skip-link">Lewati ke konten utama</a>
+    <div class="route-progress" id="routeProgress"></div>
+
     <div class="admin-shell">
 
         <!-- Backdrop -->
@@ -834,19 +988,19 @@
         <nav class="sidebar" id="adminSidebar" role="navigation" aria-label="Menu Navigasi Admin">
 
             <!-- Brand -->
-            <a href="{{ route('admin.dashboard') }}" class="sidebar-brand" aria-label="Rental Mobil Admin Dashboard">
+            <a href="{{ route('admin.dashboard') }}" class="sidebar-brand" aria-label="DriveX Admin Dashboard">
                 <div class="brand-logo">
                     <i class="bi bi-car-front-fill"></i>
                 </div>
                 <div class="brand-text">
-                    Rental Mobil
+                    DriveX
                     <span>Admin Dashboard</span>
                 </div>
             </a>
 
-            <!-- Nav -->
-            <div class="sidebar-section">
-                <p class="sidebar-section-label">Menu Utama</p>
+            <!-- Nav: Utama -->
+            <div class="sidebar-section" style="padding-bottom:2px;">
+                <p class="sidebar-section-label">Utama</p>
                 <ul class="sidebar-nav">
                     <li>
                         <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}"
@@ -856,6 +1010,13 @@
                             Dashboard
                         </a>
                     </li>
+                </ul>
+            </div>
+
+            <!-- Nav: Operasional -->
+            <div class="sidebar-section" style="padding-top:10px;flex:1;">
+                <p class="sidebar-section-label">Operasional</p>
+                <ul class="sidebar-nav">
                     <li>
                         <a class="nav-link {{ request()->routeIs('admin.mobil.*') ? 'active' : '' }}"
                             href="{{ route('admin.mobil.index') }}"
@@ -881,27 +1042,37 @@
                         </a>
                     </li>
                     <li>
-    <a class="nav-link {{ request()->routeIs('admin.pengembalian.*') ? 'active' : '' }}"
-        href="{{ route('admin.pengembalian.index') }}"
-        @if(request()->routeIs('admin.pengembalian.*')) aria-current="page" @endif>
-        <span class="nav-icon"><i class="bi bi-arrow-return-left"></i></span>
-        Pengembalian Mobil
-    </a>
-</li>
+                        <a class="nav-link {{ request()->routeIs('admin.pengembalian.*') ? 'active' : '' }}"
+                            href="{{ route('admin.pengembalian.index') }}"
+                            @if(request()->routeIs('admin.pengembalian.*')) aria-current="page" @endif>
+                            <span class="nav-icon"><i class="bi bi-arrow-return-left"></i></span>
+                            Pengembalian Mobil
+                        </a>
+                    </li>
                 </ul>
             </div>
 
-            <!-- Footer links -->
+            <!-- Footer -->
             <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user-avatar">{{ Auth::check() ? strtoupper(substr(Auth::user()->name, 0, 1)) : 'A' }}</div>
+                    <div>
+                        <div class="sidebar-user-name">{{ Auth::check() ? Auth::user()->name : 'Admin' }}</div>
+                        <div class="sidebar-user-role">Administrator</div>
+                    </div>
+                </div>
                 <div class="sidebar-divider"></div>
                 <a href="{{ route('public.home') }}" class="nav-link">
-                    <i class="bi bi-globe" style="font-size:15px;width:20px;text-align:center;"></i>
+                    <span class="nav-icon" style="width:28px;height:28px;"><i class="bi bi-globe" style="font-size:14px;"></i></span>
                     Lihat Situs
                 </a>
-                <button type="button" class="nav-link border-0 bg-transparent w-100 text-start" id="darkModeToggle" aria-label="Toggle Dark Mode">
-                    <i class="bi bi-moon" id="darkModeIcon" style="font-size:15px;width:20px;text-align:center;"></i>
-                    <span id="darkModeLabel">Dark Mode</span>
-                </button>
+                <div class="ios-switch-row" id="darkModeToggle" role="button" tabindex="0" aria-label="Toggle Dark Mode">
+                    <div class="row-left">
+                        <span class="nav-icon" style="width:28px;height:28px;"><i class="bi bi-moon" id="darkModeIcon" style="font-size:14px;"></i></span>
+                        <span id="darkModeLabel">Dark Mode</span>
+                    </div>
+                    <div class="ios-switch"></div>
+                </div>
             </div>
         </nav>
 
@@ -909,24 +1080,68 @@
         <div class="admin-main">
 
             <!-- Topbar -->
-            <header class="topbar" role="banner">
+            <header class="topbar" role="banner" id="adminTopbar">
                 <button type="button" class="topbar-toggle" id="sidebarToggle" aria-label="Toggle Sidebar" aria-controls="adminSidebar" aria-expanded="false">
                     <i class="bi bi-list"></i>
                 </button>
 
                 <div class="topbar-breadcrumb">
+                    @hasSection('breadcrumb')
+                        <nav class="breadcrumb-trail" aria-label="Breadcrumb">
+                            @yield('breadcrumb')
+                        </nav>
+                    @endif
                     <h1 class="topbar-page-title">@yield('title', 'Dashboard')</h1>
                 </div>
 
                 <div class="topbar-right">
-                    <button class="topbar-btn" title="Notifikasi" aria-label="Notifikasi">
-                        <i class="bi bi-bell"></i>
-                        <span class="notif-dot"></span>
-                    </button>
+                    <div class="dropdown">
+                        <button class="topbar-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi" aria-label="Notifikasi">
+                            <i class="bi bi-bell"></i>
+                            <span class="notif-dot"></span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end" style="width:260px;">
+                            <p class="dropdown-header-custom mb-0">Notifikasi</p>
+                            <div class="notif-empty">
+                                <i class="bi bi-bell-slash" style="font-size:22px;display:block;margin-bottom:6px;opacity:.4;"></i>
+                                Belum ada notifikasi baru
+                            </div>
+                        </div>
+                    </div>
+
                     <a href="{{ route('admin.dashboard') }}" class="topbar-btn" title="Refresh" aria-label="Refresh halaman">
                         <i class="bi bi-arrow-clockwise"></i>
                     </a>
-                    <div class="topbar-avatar" title="Admin" aria-label="Menu Admin">A</div>
+
+                    <div class="dropdown">
+                        <button class="topbar-avatar-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menu Admin">
+                            <div class="topbar-avatar">{{ Auth::check() ? strtoupper(substr(Auth::user()->name, 0, 1)) : 'A' }}</div>
+                            <span class="topbar-avatar-label">
+                                {{ Auth::check() ? Str::limit(Auth::user()->name, 12) : 'Admin' }}
+                                <i class="bi bi-chevron-down" style="font-size:10px;"></i>
+                            </span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <p class="dropdown-header-custom mb-0">Akun</p>
+                            @if (Route::has('admin.profil.index'))
+                                <a class="dropdown-item" href="{{ route('admin.profil.index') }}">
+                                    <i class="bi bi-person"></i> Profil Saya
+                                </a>
+                            @endif
+                            <a class="dropdown-item" href="{{ route('admin.dashboard') }}">
+                                <i class="bi bi-speedometer2"></i> Dashboard
+                            </a>
+                            @if (Route::has('logout'))
+                                <div class="sidebar-divider" style="margin:6px 4px;"></div>
+                                <form method="POST" action="{{ route('logout') }}" class="mb-0">
+                                    @csrf
+                                    <button type="submit" class="dropdown-item text-danger border-0 bg-transparent w-100 text-start">
+                                        <i class="bi bi-box-arrow-right"></i> Keluar
+                                    </button>
+                                </form>
+                            @endif
+                        </div>
+                    </div>
                 </div>
             </header>
 
@@ -957,7 +1172,7 @@
             icon: 'success',
             title: 'Berhasil!',
             text: @json(session('success')),
-            confirmButtonColor: '#0F766E',
+            confirmButtonColor: '#0071E3',
             timer: 2800,
             timerProgressBar: true,
             showClass: { popup: 'animate__animated animate__fadeInDown' },
@@ -971,7 +1186,7 @@
             icon: 'error',
             title: 'Gagal!',
             text: @json(session('error')),
-            confirmButtonColor: '#EF4444',
+            confirmButtonColor: '#FF3B30',
         });
     </script>
     @endif
@@ -990,8 +1205,8 @@
                         text: 'Data yang sudah dihapus tidak dapat dikembalikan.',
                         icon: 'warning',
                         showCancelButton: true,
-                        confirmButtonColor: '#EF4444',
-                        cancelButtonColor: '#475569',
+                        confirmButtonColor: '#FF3B30',
+                        cancelButtonColor: '#6E6E73',
                         confirmButtonText: '<i class="bi bi-trash"></i> Ya, hapus',
                         cancelButtonText: 'Batal',
                         customClass: { popup: 'rounded-4', confirmButton: 'fw-bold', cancelButton: 'fw-semibold' },
@@ -1042,9 +1257,17 @@
         }
 
         applyTheme(stored);
-        if (dmToggle) dmToggle.addEventListener('click', function () {
-            applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-        });
+        if (dmToggle) {
+            dmToggle.addEventListener('click', function () {
+                applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+            });
+            dmToggle.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    applyTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+                }
+            });
+        }
 
         /* ─── Animate numbers (counter) ─── */
         function animateCounter(el) {
@@ -1088,9 +1311,48 @@
                 else animateCounter(el);
             });
         });
+
+        /* ─── Topbar hairline saat scroll ─── */
+        var topbar = document.getElementById('adminTopbar');
+        function onScroll() {
+            if (!topbar) return;
+            var y = window.scrollY || document.documentElement.scrollTop;
+            topbar.classList.toggle('is-scrolled', y > 4);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        /* ─── Top loading bar saat navigasi ke halaman lain ─── */
+        var progress = document.getElementById('routeProgress');
+        function startProgress() {
+            if (!progress) return;
+            progress.style.width = '0%';
+            progress.classList.add('is-active');
+            requestAnimationFrame(function () {
+                progress.style.width = '70%';
+            });
+        }
+        document.querySelectorAll('a[href]:not([href^="#"]):not([target="_blank"])').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                var sameOrigin = link.hostname === window.location.hostname;
+                var modified = e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+                if (sameOrigin && !modified) startProgress();
+            });
+        });
+        window.addEventListener('pageshow', function () {
+            if (progress) {
+                progress.style.width = '100%';
+                setTimeout(function () {
+                    progress.classList.remove('is-active');
+                    progress.style.width = '0%';
+                }, 200);
+            }
+        });
     })();
     </script>
 
     @stack('scripts')
 </body>
 </html>
+
+{{-- Sudah --}}

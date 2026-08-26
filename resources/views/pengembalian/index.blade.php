@@ -4,67 +4,65 @@
 
 @push('styles')
     <style>
-        /* ─── Local Palette — Emerald/Teal Automotive Brief ─── */
+        /* ─── Apple.com-inspired palette ─── */
         .pg {
-            --pg-primary: #0F766E;
-            --pg-primary-deep: #0B5C56;
-            --pg-secondary: #14B8A6;
-            --pg-accent: #F59E0B;
-            --pg-accent-deep: #D97706;
-            --pg-bg: #F8FAFC;
-            --pg-surface: #FFFFFF;
-            --pg-text: #0F172A;
-            --pg-text-muted: #64748B;
-            --pg-border: #E2E8F0;
-            --pg-success: #22C55E;
-            --pg-success-light: rgba(34, 197, 94, .10);
-            --pg-danger: #EF4444;
-            --pg-danger-light: rgba(239, 68, 68, .10);
-            --pg-info: #3B82F6;
-            --pg-info-light: rgba(59, 130, 246, .10);
-            --pg-primary-light: rgba(15, 118, 110, .08);
-            --pg-secondary-light: rgba(20, 184, 166, .10);
-            --pg-accent-light: rgba(245, 158, 11, .12);
+            --pg-primary: #0071e3;
+            --pg-primary-deep: #0059b3;
+            --pg-secondary: #2997ff;
+            --pg-accent: #f59e0b;
+            --pg-accent-deep: #d97706;
+            --pg-bg: #f5f5f7;
+            --pg-surface: #ffffff;
+            --pg-text: #1d1d1f;
+            --pg-text-muted: #6e6e73;
+            --pg-border: #d2d2d7;
+            --pg-success: #2fa84f;
+            --pg-success-light: rgba(47, 168, 79, .10);
+            --pg-danger: #ff3b30;
+            --pg-danger-light: rgba(255, 59, 48, .08);
+            --pg-info: #0071e3;
+            --pg-info-light: rgba(0, 113, 227, .08);
+            --pg-primary-light: rgba(0, 113, 227, .08);
+            --pg-secondary-light: rgba(41, 151, 255, .08);
+            --pg-accent-light: rgba(245, 158, 11, .10);
 
-            /* teks di atas tint terang (hover/active). Default = "-deep",
-               di-override jadi warna terang saat dark mode aktif. */
             --pg-ink-teal: var(--pg-primary-deep);
-            --pg-ink-red: #991B1B;
+            --pg-ink-red: #b3261e;
 
-            font-family: var(--font-body);
+            font-family: var(--font-body), -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
             color: var(--pg-text);
         }
 
         /* ─── Dark Mode Overrides ─── */
         [data-theme="dark"] .pg {
-            --pg-bg: #0B1120;
-            --pg-surface: #111827;
-            --pg-text: #E2E8F0;
-            --pg-text-muted: #94A3B8;
-            --pg-border: #2D3748;
+            --pg-bg: #000000;
+            --pg-surface: #1d1d1f;
+            --pg-text: #f5f5f7;
+            --pg-text-muted: #a1a1a6;
+            --pg-border: #2c2c2e;
 
-            --pg-ink-teal: #5EEAD4;
-            --pg-ink-red: #FCA5A5;
+            --pg-ink-teal: #2997ff;
+            --pg-ink-red: #ff6961;
 
-            --pg-primary-light: rgba(20, 184, 166, .16);
-            --pg-secondary-light: rgba(20, 184, 166, .20);
-            --pg-success-light: rgba(34, 197, 94, .16);
-            --pg-danger-light: rgba(239, 68, 68, .20);
-            --pg-accent-light: rgba(245, 158, 11, .20);
+            --pg-primary-light: rgba(41, 151, 255, .14);
+            --pg-secondary-light: rgba(41, 151, 255, .18);
+            --pg-success-light: rgba(47, 168, 79, .16);
+            --pg-danger-light: rgba(255, 59, 48, .16);
+            --pg-accent-light: rgba(245, 158, 11, .16);
         }
 
         [data-theme="dark"] .pg-header {
-            background: linear-gradient(135deg, rgba(15, 118, 110, .14), rgba(20, 184, 166, .10));
+            background: #1d1d1f;
         }
 
         [data-theme="dark"] .pg-table thead th {
-            background: linear-gradient(180deg, #111827, #1F2937);
+            background: #1d1d1f;
         }
 
         [data-theme="dark"] .pg-flash.success { color: #6EE7B7; }
         [data-theme="dark"] .pg-flash.error { color: #FCA5A5; }
 
-        /* ─── Page Header ─── */
+        /* ─── Page Header — flat, hairline, no gradient blob ─── */
         .pg-header {
             position: relative;
             display: flex;
@@ -73,54 +71,39 @@
             gap: 16px;
             flex-wrap: wrap;
             margin-bottom: 24px;
-            padding: 20px 22px;
-            border-radius: var(--radius-xl, 18px);
-            background: linear-gradient(135deg, rgba(15, 118, 110, .06), rgba(20, 184, 166, .05));
+            padding: 22px 24px;
+            border-radius: 18px;
+            background: var(--pg-surface);
             border: 1px solid var(--pg-border);
             animation: fadeUp var(--t-slow) var(--ease) both;
-            overflow: hidden;
-        }
-
-        .pg-header::before {
-            content: '';
-            position: absolute;
-            top: -60px;
-            right: -60px;
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(15, 118, 110, .14), transparent 70%);
-            pointer-events: none;
         }
 
         .pg-header-left {
             display: flex;
             align-items: center;
-            gap: 12px;
-            z-index: 1;
+            gap: 14px;
         }
 
         .pg-header-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: var(--radius-md, 14px);
-            background: linear-gradient(135deg, var(--pg-primary), var(--pg-secondary));
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--pg-primary);
             color: #fff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 19px;
+            font-size: 18px;
             flex-shrink: 0;
-            box-shadow: 0 8px 20px rgba(15, 118, 110, .28);
         }
 
         .pg-title {
             font-family: var(--font-display);
             font-size: 20px;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--pg-text);
             margin: 0;
-            letter-spacing: -.02em;
+            letter-spacing: -.015em;
         }
 
         .pg-sub {
@@ -133,26 +116,24 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            min-height: 44px;
-            padding: 11px 20px;
-            border-radius: var(--radius-md, 12px);
-            background: var(--pg-surface);
-            border: 1.5px solid var(--pg-border);
-            color: var(--pg-text-muted);
+            min-height: 40px;
+            padding: 9px 18px;
+            border-radius: 980px;
+            background: transparent;
+            border: 1px solid var(--pg-border);
+            color: var(--pg-text);
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             text-decoration: none;
             transition: all var(--t-fast) var(--ease);
             white-space: nowrap;
             font-family: var(--font-display);
-            z-index: 1;
         }
 
         .pg-btn-secondary:hover {
-            border-color: var(--pg-primary);
-            color: var(--pg-ink-teal);
-            background: var(--pg-primary-light);
-            transform: translateY(-1px);
+            border-color: var(--pg-text);
+            color: var(--pg-text);
+            background: var(--pg-bg);
         }
 
         .pg-btn-secondary:focus-visible {
@@ -166,7 +147,7 @@
             align-items: center;
             gap: 12px;
             padding: 14px 18px;
-            border-radius: var(--radius-lg, 14px);
+            border-radius: 14px;
             margin-bottom: 18px;
             font-size: 13.5px;
             font-weight: 500;
@@ -175,17 +156,17 @@
 
         .pg-flash.success {
             background: var(--pg-success-light);
-            border: 1px solid rgba(34, 197, 94, .25);
-            color: #065F46;
+            border: 1px solid rgba(47, 168, 79, .22);
+            color: #1d7a37;
         }
 
         .pg-flash.error {
             background: var(--pg-danger-light);
-            border: 1px solid rgba(239, 68, 68, .25);
-            color: #991B1B;
+            border: 1px solid rgba(255, 59, 48, .22);
+            color: #b3261e;
         }
 
-        /* ─── Quick Filter ─── */
+        /* ─── Quick Filter — pill chips, monochrome active state ─── */
         .pg-filter-bar {
             display: flex;
             align-items: center;
@@ -201,24 +182,24 @@
             gap: 6px;
             padding: 8px 16px;
             border-radius: 999px;
-            border: 1.5px solid var(--pg-border);
+            border: 1px solid var(--pg-border);
             background: var(--pg-surface);
             color: var(--pg-text-muted);
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 500;
             cursor: pointer;
             transition: all var(--t-fast) var(--ease);
             user-select: none;
         }
 
         .pg-filter-chip:hover {
-            border-color: var(--pg-primary);
-            color: var(--pg-ink-teal);
+            border-color: var(--pg-text);
+            color: var(--pg-text);
         }
 
         .pg-filter-chip.active {
-            background: linear-gradient(135deg, var(--pg-primary), var(--pg-secondary));
-            border-color: transparent;
+            background: var(--pg-primary);
+            border-color: var(--pg-primary);
             color: #fff;
         }
 
@@ -232,8 +213,8 @@
             max-width: 100%;
             padding: 9px 14px 9px 36px;
             border-radius: 999px;
-            border: 1.5px solid var(--pg-border);
-            background: var(--pg-surface);
+            border: 1px solid var(--pg-border);
+            background: var(--pg-bg);
             font-size: 13px;
             color: var(--pg-text);
             transition: all var(--t-fast) var(--ease);
@@ -242,6 +223,7 @@
         .pg-search-box input:focus {
             outline: none;
             border-color: var(--pg-primary);
+            background: var(--pg-surface);
             box-shadow: 0 0 0 4px var(--pg-primary-light);
         }
 
@@ -254,7 +236,7 @@
             color: var(--pg-text-muted);
         }
 
-        /* ─── Stat Grid ─── */
+        /* ─── Stat Grid — flat cards, hairline border, no shadow drama ─── */
         .pg-stats {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
@@ -267,36 +249,28 @@
             position: relative;
             background: var(--pg-surface);
             border: 1px solid var(--pg-border);
-            border-radius: var(--radius-lg, 16px);
-            padding: 16px 18px;
+            border-radius: 16px;
+            padding: 18px 20px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            box-shadow: var(--shadow-xs);
+            gap: 14px;
             transition: all var(--t-fast) var(--ease);
             overflow: hidden;
         }
 
         .pg-stat-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(15, 23, 42, .08);
-            border-color: rgba(15, 118, 110, .25);
+            border-color: var(--pg-text-muted);
         }
 
         .pg-stat-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: var(--radius-sm, 10px);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 17px;
+            font-size: 16px;
             flex-shrink: 0;
-            transition: transform var(--t-fast) var(--ease);
-        }
-
-        .pg-stat-card:hover .pg-stat-icon {
-            transform: scale(1.08) rotate(-4deg);
         }
 
         .pg-stat-icon.primary {
@@ -321,7 +295,7 @@
 
         .pg-stat-label {
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: .05em;
             color: var(--pg-text-muted);
@@ -331,7 +305,7 @@
         .pg-stat-value {
             font-family: var(--font-display);
             font-size: 22px;
-            font-weight: 800;
+            font-weight: 600;
             color: var(--pg-text);
             line-height: 1;
         }
@@ -355,13 +329,12 @@
             100% { background-position: 0 50%; }
         }
 
-        /* ─── Table Card ─── */
+        /* ─── Table Card — flat, hairline, no shadow ─── */
         .pg-card {
             background: var(--pg-surface);
             border: 1px solid var(--pg-border);
-            border-radius: var(--radius-xl, 18px);
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: var(--shadow-sm);
             animation: fadeUp var(--t-slow) 80ms var(--ease) both;
         }
 
@@ -372,11 +345,11 @@
 
         .pg-table thead th {
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: .05em;
             color: var(--pg-text-muted);
-            background: linear-gradient(180deg, #F8FAFC, #F1F5F9);
+            background: var(--pg-bg);
             padding: 13px 18px;
             border-bottom: 1px solid var(--pg-border);
             white-space: nowrap;
@@ -394,7 +367,7 @@
 
         .pg-table tbody tr {
             position: relative;
-            transition: box-shadow var(--t-fast) var(--ease);
+            transition: background var(--t-fast) var(--ease);
         }
 
         .pg-table tbody tr:last-child td {
@@ -402,33 +375,22 @@
         }
 
         .pg-table tbody tr:hover td {
-            background: rgba(15, 118, 110, .04);
+            background: var(--pg-bg);
         }
 
-        [data-theme="dark"] .pg-table tbody tr:hover td {
-            background: rgba(20, 184, 166, .08);
-        }
-
-        .pg-table tbody tr:hover {
-            box-shadow: inset 3px 0 0 var(--pg-primary);
-        }
-
-        /* ─── Avatar ─── */
+        /* ─── Avatar — flat monochrome ─── */
         .pg-avatar {
             width: 32px;
             height: 32px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--pg-primary), var(--pg-secondary));
-            color: #fff;
+            background: var(--pg-text);
+            color: var(--pg-surface);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 13px;
-            font-weight: 700;
+            font-weight: 600;
             flex-shrink: 0;
-            box-shadow: 0 4px 10px rgba(15, 118, 110, .22);
-            border: 2px solid var(--pg-surface);
-            outline: 1px solid var(--pg-border);
         }
 
         /* ─── Late Badge ─── */
@@ -437,7 +399,7 @@
             align-items: center;
             gap: 5px;
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 600;
             padding: 3px 9px;
             border-radius: 999px;
             background: var(--pg-danger-light);
@@ -458,10 +420,10 @@
             50% { opacity: .4; transform: scale(1.4); }
         }
 
-        /* ─── Action Buttons ─── */
+        /* ─── Action Buttons — Apple pill style ─── */
         .pg-action-wrap {
             display: inline-flex;
-            gap: 5px;
+            gap: 6px;
         }
 
         .pg-action-btn {
@@ -470,13 +432,13 @@
             align-items: center;
             gap: 5px;
             font-size: 12px;
-            font-weight: 600;
-            padding: 7px 13px;
+            font-weight: 500;
+            padding: 7px 14px;
             min-height: 32px;
-            border-radius: var(--radius-sm, 9px);
-            border: 1.5px solid var(--pg-border);
-            background: var(--pg-surface);
-            color: var(--pg-text-muted);
+            border-radius: 999px;
+            border: 1px solid var(--pg-border);
+            background: transparent;
+            color: var(--pg-text);
             text-decoration: none;
             transition: all var(--t-fast) var(--ease);
             cursor: pointer;
@@ -484,21 +446,18 @@
         }
 
         .pg-action-btn.primary {
-            background: linear-gradient(135deg, var(--pg-primary), var(--pg-primary-deep));
+            background: var(--pg-primary);
             border: none;
             color: #fff;
-            box-shadow: 0 4px 12px rgba(15, 118, 110, .30);
         }
 
         .pg-action-btn:hover:not(.primary) {
-            border-color: var(--pg-primary);
-            color: var(--pg-ink-teal);
-            background: var(--pg-primary-light);
+            border-color: var(--pg-text);
+            background: var(--pg-bg);
         }
 
         .pg-action-btn.primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 8px 18px rgba(15, 118, 110, .40);
+            background: var(--pg-primary-deep);
         }
 
         .pg-action-btn.is-loading {
@@ -516,7 +475,7 @@
         }
 
         .pg-action-btn:not(.primary) .pg-spinner {
-            border: 2px solid rgba(15, 118, 110, .25);
+            border: 2px solid rgba(0, 113, 227, .25);
             border-top-color: var(--pg-primary);
         }
 
@@ -544,11 +503,11 @@
         }
 
         .pg-empty i {
-            font-size: 38px;
+            font-size: 36px;
             display: block;
             margin-bottom: 14px;
-            color: var(--pg-primary);
-            opacity: .35;
+            color: var(--pg-text-muted);
+            opacity: .5;
         }
 
         .pg-empty-title {
@@ -568,41 +527,39 @@
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            padding: 10px 20px;
-            border-radius: var(--radius-md, 12px);
-            background: linear-gradient(135deg, var(--pg-primary), var(--pg-secondary));
+            padding: 10px 22px;
+            border-radius: 980px;
+            background: var(--pg-primary);
             color: #fff;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 500;
             text-decoration: none;
-            box-shadow: 0 6px 16px rgba(15, 118, 110, .28);
             transition: all var(--t-fast) var(--ease);
         }
 
         .pg-empty-cta:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 22px rgba(15, 118, 110, .36);
+            background: var(--pg-primary-deep);
             color: #fff;
         }
 
         /* ─── Pagination ─── */
         .pg .pagination .page-link {
-            border: 1.5px solid var(--pg-border);
+            border: 1px solid var(--pg-border);
             color: var(--pg-text-muted);
-            border-radius: var(--radius-sm, 9px) !important;
+            border-radius: 999px !important;
             font-size: 13px;
-            padding: 5px 11px;
+            padding: 5px 12px;
             transition: all var(--t-fast) var(--ease);
         }
 
         .pg .pagination .page-link:hover {
-            border-color: var(--pg-primary);
-            color: var(--pg-ink-teal);
+            border-color: var(--pg-text);
+            color: var(--pg-text);
         }
 
         .pg .pagination .page-item.active .page-link {
-            background: linear-gradient(135deg, var(--pg-primary), var(--pg-secondary));
-            border-color: var(--pg-primary-deep);
+            background: var(--pg-primary);
+            border-color: var(--pg-primary);
             color: #fff;
         }
 

@@ -32,7 +32,7 @@ Route::prefix('/')->name('public.')->group(function () {
 // Catatan: middleware auth belum dipasang - akan ditambahkan
 // terpisah kalau sistem login admin dibutuhkan (mis. Laravel Breeze).
 // =========================================================
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('drivex-hq')->name('admin.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('mobil', AdminCarController::class);

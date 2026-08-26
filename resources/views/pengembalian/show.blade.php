@@ -4,36 +4,36 @@
 
 @push('styles')
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <style>
         .detail-wrap {
-            --ink: #0F172A;
-            --muted: #64748B;
-            --border: #E2E8F0;
-            --bg-soft: #F8FAFC;
+            --ink: #1D1D1F;
+            --muted: #6E6E73;
+            --border: #D2D2D7;
+            --bg-soft: #F5F5F7;
 
-            --primary: #0F766E;
-            --primary-deep: #0B5C56;
-            --primary-soft: #E3F2F0;
-            --secondary: #14B8A6;
+            --primary: #0071E3;
+            --primary-deep: #0059B3;
+            --primary-soft: #E8F1FD;
+            --secondary: #2997FF;
 
-            --success: #22C55E;
-            --success-soft: #E7F9EE;
-            --success-deep: #15803D;
+            --success: #2FA84F;
+            --success-soft: #E8F7EC;
+            --success-deep: #1D7A37;
 
             --warning: #F59E0B;
             --warning-soft: #FEF3E2;
             --warning-deep: #B45309;
 
-            --danger: #EF4444;
-            --danger-soft: #FDECEC;
+            --danger: #FF3B30;
+            --danger-soft: #FEEBEA;
 
             /* teks 'card' hardcoded (halaman ini punya card putih sendiri terlepas
                dari .card bootstrap), dipakai untuk override dark mode di bawah */
             --card-bg: #ffffff;
 
-            font-family: 'Inter', -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', "Segoe UI", Roboto, Arial, sans-serif;
             color: var(--ink);
         }
 
@@ -44,23 +44,23 @@
            data-theme="dark".
         ═══════════════════════════════════════════════ */
         [data-theme="dark"] .detail-wrap {
-            --ink: #E2E8F0;
-            --muted: #94A3B8;
-            --border: #2D3748;
-            --bg-soft: #1F2937;
-            --card-bg: #111827;
+            --ink: #F5F5F7;
+            --muted: #A1A1A6;
+            --border: #2C2C2E;
+            --bg-soft: #000000;
+            --card-bg: #1D1D1F;
 
-            --primary-soft: rgba(15, 118, 110, .18);
-            --success-soft: rgba(34, 197, 94, .16);
+            --primary-soft: rgba(41, 151, 255, .16);
+            --success-soft: rgba(47, 168, 79, .16);
             --warning-soft: rgba(245, 158, 11, .16);
-            --danger-soft: rgba(239, 68, 68, .16);
+            --danger-soft: rgba(255, 59, 48, .16);
         }
 
         /* Warna "-deep" sengaja gelap untuk kontras di atas soft-bg terang;
            di dark mode soft-bg jadi gelap juga, jadi warna teks perlu
            versi terang supaya tetap terbaca (bukan gelap-di-atas-gelap). */
         [data-theme="dark"] .detail-wrap {
-            --primary-deep: #5EEAD4;
+            --primary-deep: #2997FF;
         }
 
         [data-theme="dark"] .kondisi-pill {
@@ -94,7 +94,9 @@
         .detail-wrap h5,
         .detail-wrap h6,
         .detail-wrap .fw-bold {
-            font-family: 'Poppins', -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            font-weight: 600;
+            letter-spacing: -.01em;
         }
 
         .detail-wrap a:focus-visible,
@@ -131,7 +133,7 @@
         [data-theme="dark"] .detail-wrap .form-control,
         [data-theme="dark"] .detail-wrap .form-select,
         [data-theme="dark"] .detail-wrap textarea {
-            background-color: #0B1120;
+            background-color: #000000;
             border-color: var(--border);
         }
 
@@ -157,15 +159,15 @@
         }
 
         .fade-up {
-            animation: fadeUp .5s ease both;
+            animation: fadeUp .6s cubic-bezier(.25,.1,.25,1) both;
         }
 
         .fade-up.d1 {
-            animation-delay: .05s;
+            animation-delay: .06s;
         }
 
         .fade-up.d2 {
-            animation-delay: .12s;
+            animation-delay: .14s;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -180,22 +182,21 @@
             align-items: center;
             gap: .4rem;
             font-size: .78rem;
-            font-weight: 700;
+            font-weight: 500;
             color: var(--muted);
-            text-transform: uppercase;
-            letter-spacing: .04em;
+            letter-spacing: 0;
             margin-bottom: .35rem;
         }
 
         .crumb .crumb-current {
-            color: var(--primary-deep);
+            color: var(--primary);
         }
 
         .crumb i {
             font-size: .65rem;
         }
 
-        /* ===== HEADER ===== */
+        /* ===== HEADER — flat, hairline ===== */
         .page-header-row {
             display: flex;
             align-items: center;
@@ -203,14 +204,9 @@
             flex-wrap: wrap;
             gap: .75rem;
             background: var(--card-bg);
-            border: 1.5px solid var(--border);
-            border-radius: 20px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
             padding: 1.15rem 1.5rem;
-            box-shadow: 0 .6rem 1.6rem rgba(15, 23, 42, .06);
-        }
-
-        [data-theme="dark"] .page-header-row {
-            box-shadow: 0 .6rem 1.6rem rgba(0, 0, 0, .25);
         }
 
         .page-header-row h5.fw-bold {
@@ -222,29 +218,27 @@
         }
 
         .icon-badge {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
-            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--primary);
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             flex-shrink: 0;
-            box-shadow: 0 .4rem 1rem rgba(15, 118, 110, .30);
         }
 
         .status-pill {
-            background: linear-gradient(120deg, var(--primary), var(--secondary));
+            background: var(--primary);
             color: #ffffff;
             font-size: .8rem;
-            font-weight: 800;
+            font-weight: 500;
             padding: .55rem 1.15rem;
             border-radius: 999px;
             border: none;
             white-space: nowrap;
-            box-shadow: 0 .4rem 1rem rgba(15, 118, 110, .30);
             display: inline-flex;
             align-items: center;
             gap: .5rem;
@@ -281,17 +275,14 @@
 
         .detail-wrap .card {
             border: 1px solid var(--border) !important;
-            border-radius: 22px !important;
+            border-radius: 20px !important;
             background: var(--card-bg);
-            transition: box-shadow .2s ease, background .2s ease;
+            box-shadow: none !important;
+            transition: border-color .2s ease, background .2s ease;
         }
 
         .detail-wrap .card:hover {
-            box-shadow: 0 1.1rem 2.5rem rgba(15, 23, 42, .08) !important;
-        }
-
-        [data-theme="dark"] .detail-wrap .card:hover {
-            box-shadow: 0 1.1rem 2.5rem rgba(0, 0, 0, .3) !important;
+            border-color: var(--muted) !important;
         }
 
         .info-strip {
@@ -300,9 +291,8 @@
             gap: .85rem;
             background: var(--bg-soft);
             border: 1px solid var(--border);
-            border-left: 4px solid var(--primary);
             border-radius: 14px;
-            padding: 1rem 1.2rem 1rem 1.05rem;
+            padding: 1rem 1.2rem;
         }
 
         .info-strip .fw-bold {
@@ -315,7 +305,7 @@
         }
 
         .renter-sub i {
-            color: var(--primary-deep);
+            color: var(--primary);
         }
 
         .info-strip-label {
@@ -324,7 +314,7 @@
         }
 
         .info-strip-value {
-            color: var(--primary-deep);
+            color: var(--primary);
             font-size: 1.02rem;
         }
 
@@ -332,15 +322,14 @@
             width: 44px;
             height: 44px;
             border-radius: 50%;
-            background: linear-gradient(145deg, var(--primary), var(--secondary));
-            color: #fff;
-            font-weight: 700;
+            background: var(--ink);
+            color: var(--card-bg);
+            font-weight: 600;
             font-size: 1rem;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 0 0 3px var(--card-bg), 0 0 0 4.5px var(--border);
         }
 
         .mini-info {
@@ -352,13 +341,12 @@
             border-radius: 12px;
             padding: .65rem .85rem;
             height: 100%;
-            transition: border-color .15s ease, background .15s ease, transform .15s ease;
+            transition: border-color .15s ease, background .15s ease;
         }
 
         .mini-info:hover {
             border-color: var(--primary);
             background: var(--primary-soft);
-            transform: translateY(-1px);
         }
 
         .mini-info i {
@@ -368,7 +356,7 @@
             width: 32px;
             height: 32px;
             border-radius: 9px;
-            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            background: var(--primary);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -379,12 +367,12 @@
             color: var(--muted);
             text-transform: uppercase;
             letter-spacing: .04em;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .mini-value {
             font-size: .88rem;
-            font-weight: 800;
+            font-weight: 700;
             color: var(--ink);
         }
 
@@ -398,7 +386,7 @@
             align-items: center;
             gap: .5rem;
             font-size: .72rem;
-            font-weight: 800;
+            font-weight: 600;
             color: var(--muted);
             text-transform: uppercase;
             letter-spacing: .05em;
@@ -406,14 +394,14 @@
         }
 
         .section-eyebrow i {
-            color: var(--primary-deep);
+            color: var(--primary);
             font-size: .8rem;
         }
 
         .detail-wrap .form-label {
             font-size: .84rem;
             color: var(--ink);
-            font-weight: 700;
+            font-weight: 500;
             margin-bottom: .4rem;
             display: flex;
             align-items: center;
@@ -428,7 +416,7 @@
 
         .detail-wrap .form-control,
         .detail-wrap .form-select {
-            border: 1.5px solid var(--border);
+            border: 1px solid var(--border);
             font-size: .9rem;
             padding: .6rem .85rem;
             border-radius: 12px !important;
@@ -438,7 +426,7 @@
         .detail-wrap .form-control:focus,
         .detail-wrap .form-select:focus {
             border-color: var(--primary);
-            box-shadow: 0 0 0 .2rem rgba(15, 118, 110, .15);
+            box-shadow: 0 0 0 .2rem rgba(0, 113, 227, .15);
         }
 
         /* ===== CURRENCY INPUT ===== */
@@ -453,7 +441,7 @@
             top: 50%;
             transform: translateY(-50%);
             font-size: .82rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--muted);
             pointer-events: none;
         }
@@ -468,7 +456,7 @@
             align-items: center;
             gap: .4rem;
             font-size: .74rem;
-            font-weight: 800;
+            font-weight: 600;
             padding: .3rem .65rem;
             border-radius: 999px;
             margin-top: .5rem;
@@ -499,7 +487,7 @@
         /* ===== UPLOAD BOX ===== */
         .upload-box {
             position: relative;
-            border: 2px dashed #CBD5E1;
+            border: 2px dashed var(--border);
             border-radius: 16px;
             background: var(--bg-soft);
             min-height: 130px;
@@ -514,10 +502,6 @@
         .upload-box.dragover {
             border-color: var(--primary);
             background: var(--primary-soft);
-        }
-
-        [data-theme="dark"] .upload-box {
-            border-color: #3E4C63;
         }
 
         .upload-input {
@@ -535,7 +519,7 @@
         }
 
         .upload-placeholder i {
-            color: var(--primary-deep);
+            color: var(--primary);
         }
 
         .upload-hint {
@@ -573,7 +557,7 @@
             width: 30px;
             height: 30px;
             border-radius: 50%;
-            background: rgba(15, 23, 42, .72);
+            background: rgba(0, 0, 0, .6);
             color: #fff;
             border: none;
             display: flex;
@@ -588,10 +572,10 @@
             left: .6rem;
             bottom: .6rem;
             z-index: 3;
-            background: rgba(15, 23, 42, .72);
+            background: rgba(0, 0, 0, .6);
             color: #fff;
             font-size: .7rem;
-            font-weight: 600;
+            font-weight: 500;
             padding: .3rem .6rem;
             border-radius: 999px;
             max-width: calc(100% - 1.2rem);
@@ -601,44 +585,30 @@
             backdrop-filter: blur(4px);
         }
 
-        /* ===== SUMMARY CARD ===== */
+        /* ===== SUMMARY CARD — flat, sticky, thin top accent ===== */
         .summary-card {
             background: var(--card-bg);
             color: var(--ink);
-            border-radius: 22px;
+            border-radius: 20px;
             padding: 1.85rem;
             position: sticky;
             top: 1.5rem;
             border: 1px solid var(--border);
-            border-top: 5px solid var(--primary);
-            box-shadow: 0 .9rem 2.4rem rgba(15, 23, 42, .10);
-            transition: box-shadow .2s ease, background .2s ease;
-        }
-
-        .summary-card:hover {
-            box-shadow: 0 1.1rem 2.8rem rgba(15, 23, 42, .13);
-        }
-
-        [data-theme="dark"] .summary-card {
-            box-shadow: 0 .9rem 2.4rem rgba(0, 0, 0, .3);
-        }
-
-        [data-theme="dark"] .summary-card:hover {
-            box-shadow: 0 1.1rem 2.8rem rgba(0, 0, 0, .4);
+            border-top: 3px solid var(--primary);
+            transition: border-color .2s ease, background .2s ease;
         }
 
         .summary-icon {
             width: 34px;
             height: 34px;
             border-radius: 10px;
-            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            background: var(--primary);
             color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: .95rem;
             flex-shrink: 0;
-            box-shadow: 0 .3rem .8rem rgba(15, 118, 110, .30);
         }
 
         .summary-card h6 {
@@ -652,8 +622,8 @@
             padding: .55rem 0;
             font-size: .92rem;
             color: var(--ink);
-            font-weight: 500;
-            border-bottom: 1px dashed var(--border);
+            font-weight: 400;
+            border-bottom: 1px solid var(--border);
         }
 
         .summary-row:last-of-type {
@@ -674,7 +644,7 @@
             align-items: center;
             gap: .35rem;
             font-size: .78rem;
-            font-weight: 800;
+            font-weight: 600;
             padding: .18rem .55rem;
             border-radius: 999px;
             background: var(--success-soft);
@@ -697,8 +667,8 @@
 
         .summary-total {
             font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--primary-deep);
+            font-weight: 700;
+            color: var(--primary);
             padding: .7rem .85rem;
             background: var(--primary-soft);
             border-radius: 12px;
@@ -708,41 +678,39 @@
         .summary-total span:first-child {
             color: var(--ink);
             font-size: .98rem;
-            font-weight: 700;
+            font-weight: 600;
         }
 
         .detail-wrap .btn-confirm,
         #btnKonfirmasi.btn-confirm {
-            background: #0F766E !important;
-            background-image: linear-gradient(120deg, #14B8A6, #0B5C56) !important;
+            background: var(--primary) !important;
+            background-image: none !important;
             color: #ffffff !important;
-            font-weight: 800;
+            font-weight: 500;
             font-size: .95rem;
             min-height: 48px;
             border: none !important;
-            border-radius: 14px !important;
-            letter-spacing: .01em;
+            border-radius: 980px !important;
+            letter-spacing: 0;
             position: relative;
             overflow: hidden;
-            transition: filter .15s ease, transform .15s ease, box-shadow .15s ease;
-            box-shadow: 0 .6rem 1.4rem rgba(15, 118, 110, .35);
+            transition: background .15s ease, transform .15s ease;
+            box-shadow: none;
         }
 
         .detail-wrap .btn-confirm:hover,
         #btnKonfirmasi.btn-confirm:hover {
-            filter: brightness(1.04);
+            background: var(--primary-deep) !important;
             color: #ffffff !important;
-            transform: translateY(-2px);
-            box-shadow: 0 .8rem 1.8rem rgba(15, 118, 110, .45);
         }
 
         .detail-wrap .btn-confirm:active,
         #btnKonfirmasi.btn-confirm:active {
-            transform: translateY(0);
+            transform: scale(.99);
         }
 
         .detail-wrap .btn-confirm:disabled {
-            background: #0B5C56 !important;
+            background: var(--primary-deep) !important;
             color: #ffffff !important;
             opacity: 1 !important;
         }
@@ -1203,7 +1171,7 @@
                         text: 'Apakah Anda yakin ingin mengembalikan mobil ini?',
                         icon: 'question',
                         showCancelButton: true,
-                        confirmButtonColor: '#0B5C56',
+                        confirmButtonColor: '#0071E3',
                         cancelButtonColor: '#6c757d',
                         confirmButtonText: 'Ya, Kembalikan',
                         cancelButtonText: 'Batal',

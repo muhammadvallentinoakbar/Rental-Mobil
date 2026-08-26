@@ -16,12 +16,12 @@ class DashboardController extends Controller
     public function index(): View
     {
         $stats = [
-            'total_cars' => Car::count(),
-            'available_cars' => Car::available()->count(),
-            'total_renters' => Renter::count(),
-            'active_rentals' => Rental::where('status', 'sedang_disewa')->count(),
+            'total_cars'      => Car::count(),
+            'available_cars'  => Car::available()->count(),
+            'total_renters'   => Renter::count(),
+            'active_rentals'  => Rental::where('status', 'sedang_disewa')->count(),
             'pending_rentals' => Rental::where('status', 'menunggu')->count(),
-            'total_revenue' => Rental::where('status', 'selesai')->sum('total_price'),
+            'total_revenue'   => Rental::where('status', 'selesai')->sum('total_price'),
         ];
 
         $latestRentals = Rental::with(['car', 'renter'])

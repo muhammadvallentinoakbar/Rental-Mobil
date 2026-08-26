@@ -9,8 +9,13 @@
 
 <div class="cf">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap');
-
+        /* ============================================================
+           Apple-inspired redesign — flat, pill controls, SF Pro type,
+           whitespace lega, tanpa gradient/shadow berlebih. Semua name,
+           id, dan struktur input/label TIDAK diubah — JS di bawah
+           (preview live, upload, ripple, loading state) tetap jalan
+           persis sama.
+           ============================================================ */
         .cf {
             /* Token brand: disambungkan LANGSUNG ke token global layout
                (--navy, --surface, --border, dst) supaya otomatis theme-aware
@@ -21,7 +26,6 @@
             --rm-primary: var(--orange);
             --rm-primary-dark: var(--orange-deep);
             --rm-primary-tint: var(--orange-light);
-            --rm-secondary: #14B8A6;
             --rm-accent: var(--warning);
             --rm-accent-tint: var(--warning-light);
             --rm-dark: var(--navy);
@@ -36,11 +40,11 @@
             --rm-danger-tint: var(--danger-light);
             /* Warna tetap gelap (bukan theme-aware) khusus untuk elemen yang
                memang harus selalu gelap, misalnya badge plat nomor. */
-            --rm-fixed-dark: #0F172A;
-            --font-display: var(--font-display, 'Poppins', 'Segoe UI', sans-serif);
-            --font-body: var(--font-body, 'Inter', 'Segoe UI', sans-serif);
+            --rm-fixed-dark: #101014;
 
-            font-family: var(--font-body);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-body), sans-serif;
+            letter-spacing: -0.011em;
+            -webkit-font-smoothing: antialiased;
             color: var(--rm-dark);
         }
 
@@ -49,62 +53,75 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        /* ---- Hero: flat, tanpa gradient/blob ---- */
         .cf-hero {
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
             margin-bottom: 24px;
+            padding: 24px 28px;
+            border-radius: 22px;
+            background: var(--rm-fixed-dark);
+            box-shadow: none;
             animation: cfFadeUp .4s ease both;
         }
 
+        .cf-hero-watermark { display: none; }
+
         .cf-hero-left {
+            position: relative;
+            z-index: 1;
             display: flex;
             align-items: center;
             gap: 14px;
         }
 
         .cf-hero-badge {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: linear-gradient(155deg, var(--rm-primary), var(--rm-secondary));
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--rm-primary);
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
-            box-shadow: 0 10px 20px -8px rgba(15, 118, 110, 0.45);
+            box-shadow: none;
         }
 
         .cf-hero-badge svg {
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             color: #fff;
         }
 
         .cf-hero h2 {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 20px;
+            font-weight: 650;
+            font-size: 18px;
             margin: 0;
-            color: var(--rm-dark);
+            color: #fff;
+            letter-spacing: -.01em;
         }
 
         .cf-hero p {
             margin: 3px 0 0;
-            font-size: 13px;
-            color: var(--rm-text-soft);
+            font-size: 12.5px;
+            color: rgba(255, 255, 255, .55);
         }
 
         .cf-hero-pill {
+            position: relative;
+            z-index: 1;
             font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .5px;
-            color: var(--rm-primary);
-            background: var(--rm-primary-tint);
-            padding: 7px 16px;
-            border-radius: 999px;
-            text-transform: uppercase;
+            font-weight: 590;
+            letter-spacing: .01em;
+            color: rgba(255,255,255,.85);
+            background: rgba(255, 255, 255, .1);
+            border: 1px solid rgba(255, 255, 255, .14);
+            padding: 6px 14px;
+            border-radius: 980px;
             white-space: nowrap;
         }
 
@@ -139,10 +156,10 @@
         .cf-section {
             background: var(--rm-surface);
             border: 1px solid var(--rm-border);
-            border-radius: 18px;
+            border-radius: 20px;
             padding: 24px 26px;
-            margin-bottom: 20px;
-            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 28px -20px rgba(15, 23, 42, 0.12);
+            margin-bottom: 18px;
+            box-shadow: none;
             animation: cfFadeUp .45s ease both;
         }
 
@@ -158,34 +175,35 @@
         }
 
         .cf-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 11px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
             flex-shrink: 0;
-            background: var(--rm-primary-tint);
+            background: var(--rm-bg);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--rm-primary);
+            color: var(--rm-dark);
         }
 
         .cf-icon svg {
-            width: 17px;
-            height: 17px;
+            width: 16px;
+            height: 16px;
         }
 
         .cf-section-title {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 15px;
+            font-weight: 600;
+            font-size: 14.5px;
             margin: 0;
             color: var(--rm-dark);
+            letter-spacing: -.005em;
         }
 
         .cf-section-sub {
             font-size: 12.5px;
             color: var(--rm-text-faint);
             margin: 1px 0 0;
+            font-weight: 450;
         }
 
         .cf-field {
@@ -195,19 +213,20 @@
         .cf-label {
             display: block;
             font-size: 12.5px;
-            font-weight: 600;
+            font-weight: 590;
             color: var(--rm-text-soft);
             margin-bottom: 7px;
         }
 
         .cf .form-control,
         .cf .form-select {
-            background: var(--rm-surface);
+            background: var(--rm-bg);
             border: 1px solid var(--rm-border);
             color: var(--rm-dark);
             border-radius: 12px;
             padding: 11px 14px;
             font-size: 14px;
+            font-weight: 450;
             width: 100%;
             box-sizing: border-box;
             transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
@@ -250,7 +269,7 @@
         .cf select.form-select {
             appearance: none;
             -webkit-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A8A8E' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 14px center;
             padding-right: 38px;
@@ -271,32 +290,32 @@
         }
 
         .cf-pill-label {
-            font-family: var(--font-body);
+            font-family: inherit;
             font-size: 13px;
-            font-weight: 600;
+            font-weight: 590;
             color: var(--rm-text-soft);
-            background: var(--rm-surface);
+            background: var(--rm-bg);
             border: 1px solid var(--rm-border);
-            border-radius: 10px;
-            padding: 10px 17px;
+            border-radius: 980px;
+            padding: 9px 16px;
             cursor: pointer;
             transition: all .18s ease;
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            min-height: 40px;
+            min-height: 38px;
         }
 
         .cf-pill-label:hover {
-            border-color: var(--rm-secondary);
+            border-color: var(--rm-text-soft);
             color: var(--rm-dark);
         }
 
         .cf-pill-input:checked+.cf-pill-label {
             color: #fff;
-            background: linear-gradient(155deg, var(--rm-primary), var(--rm-primary-dark));
+            background: var(--rm-primary);
             border-color: var(--rm-primary);
-            box-shadow: 0 8px 16px -8px rgba(15, 118, 110, 0.55);
+            box-shadow: none;
         }
 
         .cf-pill-input:focus-visible+.cf-pill-label {
@@ -336,9 +355,8 @@
                berubah terang saat dark mode. */
             background: var(--rm-fixed-dark);
             color: #fff;
-            font-family: var(--font-display);
             font-size: 11px;
-            font-weight: 700;
+            font-weight: 650;
             letter-spacing: 1px;
             display: flex;
             align-items: center;
@@ -350,11 +368,11 @@
         .cf-plate input {
             border: none;
             border-radius: 0;
-            background: var(--rm-surface);
+            background: var(--rm-bg);
             color: var(--rm-dark);
-            font-family: var(--font-body);
-            font-size: 17px;
-            font-weight: 700;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 650;
             letter-spacing: 3px;
             text-align: center;
             text-transform: uppercase;
@@ -387,8 +405,8 @@
             left: 14px;
             top: 50%;
             transform: translateY(-50%);
-            font-weight: 700;
-            color: var(--rm-primary);
+            font-weight: 650;
+            color: var(--rm-text-soft);
             font-size: 13px;
             pointer-events: none;
         }
@@ -405,7 +423,7 @@
 
         /* ---- Upload foto ---- */
         .cf-upload {
-            border: 1.5px dashed var(--rm-border);
+            border: 1px dashed var(--rm-border);
             border-radius: 16px;
             padding: 18px 20px;
             display: flex;
@@ -427,26 +445,27 @@
         }
 
         .cf-upload-icon {
-            width: 46px;
-            height: 46px;
-            border-radius: 12px;
+            width: 44px;
+            height: 44px;
+            border-radius: 11px;
             flex-shrink: 0;
             background: var(--rm-surface);
             border: 1px solid var(--rm-border);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--rm-primary);
+            color: var(--rm-text-soft);
         }
 
         .cf-upload-icon svg {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
         }
 
         .cf-upload-text strong {
             display: block;
             font-size: 13.5px;
+            font-weight: 590;
             color: var(--rm-dark);
         }
 
@@ -467,9 +486,9 @@
         .cf-preview-card {
             background: var(--rm-surface);
             border: 1px solid var(--rm-border);
-            border-radius: 20px;
+            border-radius: 22px;
             overflow: hidden;
-            box-shadow: 0 24px 48px -28px rgba(15, 23, 42, 0.28);
+            box-shadow: none;
             animation: cfFadeUp .5s ease .1s both;
         }
 
@@ -501,30 +520,29 @@
         }
         
         .cf-preview-photo-placeholder svg {
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
         }
 
         .cf-preview-price {
             position: absolute;
             top: 12px;
             right: 12px;
-            background: rgba(15, 118, 110, 0.85);
+            background: rgba(0,0,0,.55);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             color: #fff;
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 13px;
+            font-weight: 650;
+            font-size: 12.5px;
             padding: 7px 13px;
-            border-radius: 999px;
-            box-shadow: 0 8px 20px -8px rgba(15, 118, 110, 0.6);
+            border-radius: 980px;
+            box-shadow: none;
         }
 
         .cf-preview-price span {
             font-weight: 500;
             font-size: 10.5px;
-            opacity: .9;
+            opacity: .85;
         }
 
         .cf-preview-body {
@@ -532,18 +550,19 @@
         }
 
         .cf-preview-name {
-            font-family: var(--font-display);
-            font-weight: 700;
-            font-size: 17px;
+            font-weight: 650;
+            font-size: 16.5px;
             color: var(--rm-dark);
             margin: 0 0 3px;
             word-break: break-word;
+            letter-spacing: -.01em;
         }
 
         .cf-preview-brand {
             font-size: 13px;
             color: var(--rm-text-soft);
             margin: 0 0 16px;
+            font-weight: 450;
         }
 
         .cf-preview-tags {
@@ -555,12 +574,12 @@
 
         .cf-preview-tag {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 590;
             color: var(--rm-text-soft);
             background: var(--rm-bg);
             border: 1px solid var(--rm-border);
             padding: 5px 11px;
-            border-radius: 999px;
+            border-radius: 980px;
         }
 
         .cf-preview-status {
@@ -568,9 +587,9 @@
             align-items: center;
             gap: 6px;
             font-size: 11.5px;
-            font-weight: 700;
+            font-weight: 590;
             padding: 6px 12px;
-            border-radius: 999px;
+            border-radius: 980px;
             background: var(--rm-bg);
             color: var(--rm-dark);
             margin-bottom: 18px;
@@ -597,45 +616,42 @@
         .cf-btn-primary {
             position: relative;
             overflow: hidden;
-            font-family: var(--font-display);
-            font-weight: 700;
+            font-weight: 590;
             font-size: 14px;
             color: #fff;
-            background: linear-gradient(160deg, var(--rm-primary), var(--rm-primary-dark));
+            background: var(--rm-primary);
             border: none;
-            border-radius: 12px;
-            padding: 14px 20px;
+            border-radius: 980px;
+            padding: 13px 20px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             width: 100%;
-            box-shadow: 0 12px 22px -8px rgba(15, 118, 110, 0.5);
-            transition: transform .18s ease, box-shadow .18s ease;
+            box-shadow: none;
+            transition: background .18s ease;
             cursor: pointer;
         }
 
         .cf-btn-primary:hover {
             color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 16px 28px -8px rgba(15, 118, 110, 0.55);
+            background: var(--rm-primary-dark);
         }
 
         .cf-btn-primary:focus-visible {
             outline: none;
-            box-shadow: 0 0 0 4px var(--rm-primary-tint), 0 12px 22px -8px rgba(15, 118, 110, 0.5);
+            box-shadow: 0 0 0 4px var(--rm-primary-tint);
         }
 
         .cf-btn-primary:disabled {
             opacity: .75;
             cursor: not-allowed;
-            transform: none;
         }
 
         .cf-ripple {
             position: absolute;
             border-radius: 50%;
-            background: rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.4);
             transform: scale(0);
             animation: cfRipple .6s ease-out;
             pointer-events: none;
@@ -647,8 +663,8 @@
 
         .cf-spinner {
             display: none;
-            width: 15px;
-            height: 15px;
+            width: 14px;
+            height: 14px;
             border: 2px solid rgba(255,255,255,0.4);
             border-top-color: #fff;
             border-radius: 50%;
@@ -660,26 +676,25 @@
         @keyframes cfSpin { to { transform: rotate(360deg); } }
 
         .cf-btn-secondary {
-            font-family: var(--font-display);
-            font-weight: 700;
+            font-weight: 590;
             font-size: 14px;
             color: var(--rm-text-soft);
             background: var(--rm-surface);
-            border: 1.5px solid var(--rm-border);
-            border-radius: 12px;
+            border: 1px solid var(--rm-border);
+            border-radius: 980px;
             padding: 12px 20px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             width: 100%;
-            transition: border-color .18s ease, background .18s ease, color .18s ease;
+            transition: border-color .18s ease, color .18s ease;
             text-decoration: none;
         }
 
         .cf-btn-secondary:hover {
-            color: var(--rm-primary);
-            border-color: var(--rm-primary);
-            background: var(--rm-primary-tint);
+            color: var(--rm-dark);
+            border-color: var(--rm-text-soft);
+            background: var(--rm-surface);
         }
 
         .cf-btn-secondary:focus-visible {
@@ -696,11 +711,16 @@
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 12px;
+                padding: 20px;
             }
         }
     </style>
 
     <div class="cf-hero">
+        <svg class="cf-hero-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14M5 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm14 0a2 2 0 1 0 4 0 2 2 0 0 0-4 0zM5 17V9l2-4h10l2 4v8" />
+        </svg>
         <div class="cf-hero-left">
             <div class="cf-hero-badge">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"

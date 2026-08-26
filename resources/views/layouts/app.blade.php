@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
+{{-- Sudah --}}
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="description" content="Rental Mobil Premium — Sewa kendaraan mewah, nyaman, dan terpercaya dengan proses cepat dan harga transparan.">
-    <meta name="theme-color" content="#F8FAFC" id="rmMetaThemeColor">
+    <meta name="description"
+        content="Rental Mobil Premium — Sewa kendaraan mewah, nyaman, dan terpercaya dengan proses cepat dan harga transparan.">
+    <meta name="theme-color" content="#FBFBFD" id="rmMetaThemeColor">
     <title>@yield('title', 'DriveX — Premium Car Rental')</title>
 
     <!-- Dark Mode anti-flicker -->
@@ -21,128 +23,143 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         /* ═══════════════════════════════════════════════════════════
-           DESIGN TOKENS — Premium Emerald Palette
+           DESIGN TOKENS — Apple.com style
+           Netral hitam/putih, satu aksen biru (#0071E3) untuk link/CTA,
+           tipografi -apple-system, radius besar ala pill, tanpa warna
+           ramai. Nama variabel lama dipertahankan agar kompatibel
+           dengan halaman lain yang sudah memakainya.
         ═══════════════════════════════════════════════════════════ */
         :root {
-            /* Brand */
-            --em:        #0F766E;
-            --em-2:      #14B8A6;
-            --em-3:      #CCFBF1;
-            --em-glow:   rgba(15, 118, 110, .22);
-            --em-deep:   #0C5F59;
-            --accent:    #F59E0B;
-            --accent-deep:#D97706;
-            --accent-glow:rgba(245, 158, 11, .22);
+            /* Brand / accent — satu warna biru khas apple.com */
+            --em: #0071E3;
+            --em-2: #0077ED;
+            --em-3: rgba(0, 113, 227, .08);
+            --em-glow: rgba(0, 113, 227, .18);
+            --em-deep: #0058B0;
+            --accent: #0071E3;
+            --accent-deep: #0058B0;
+            --accent-glow: rgba(0, 113, 227, .18);
 
-            /* Neutrals */
-            --navy:      #0F172A;
-            --navy-soft: #334155;
-            --muted:     #64748B;
-            --bg:        #F8FAFC;
-            --surface:   #FFFFFF;
-            --border:    #E2E8F0;
-            --border-2:  #CBD5E1;
+            /* Neutrals — persis palet apple.com */
+            --navy: #1D1D1F;
+            --navy-soft: #6E6E73;
+            --muted: #86868B;
+            --bg: #FFFFFF;
+            --surface: #F5F5F7;
+            --border: #D2D2D7;
+            --border-2: #BFBFC3;
+
+            /* Nav gelap permanen (global nav apple.com selalu hitam) */
+            --nav-bg: rgba(0, 0, 0, .8);
+            --nav-bg-scrolled: rgba(0, 0, 0, .92);
+            --nav-text: rgba(255, 255, 255, .92);
+            --nav-text-soft: rgba(255, 255, 255, .64);
+            --nav-border: rgba(255, 255, 255, .08);
 
             /* Semantic */
-            --success:   #22C55E;
-            --danger:    #EF4444;
-            --warning:   #F59E0B;
+            --success: #34C759;
+            --danger: #FF3B30;
+            --warning: #FF9F0A;
 
-            /* Typography */
-            --font-display: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-            --font-body:    'Inter', 'Segoe UI', sans-serif;
+            /* Typography — sistem font ala SF Pro */
+            --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
             /* Radii */
-            --r-sm:  10px;
-            --r-md:  16px;
-            --r-lg:  20px;
-            --r-xl:  28px;
+            --r-sm: 8px;
+            --r-md: 12px;
+            --r-lg: 18px;
+            --r-xl: 22px;
 
-            /* Shadows */
-            --sh-xs: 0 1px 3px rgba(15,23,42,.06);
-            --sh-sm: 0 4px 14px rgba(15,23,42,.07);
-            --sh-md: 0 12px 32px rgba(15,23,42,.09);
-            --sh-lg: 0 24px 64px rgba(15,23,42,.12);
-            --sh-em: 0 12px 32px rgba(15,118,110,.25);
+            /* Shadows — sangat halus, khas apple.com */
+            --sh-xs: 0 1px 2px rgba(0, 0, 0, .04);
+            --sh-sm: 0 2px 8px rgba(0, 0, 0, .06);
+            --sh-md: 0 8px 24px rgba(0, 0, 0, .08);
+            --sh-lg: 0 16px 40px rgba(0, 0, 0, .10);
+            --sh-em: 0 6px 16px rgba(0, 113, 227, .18);
 
             /* Spacing */
             --sp-sm: clamp(.75rem, .65rem + .5vw, 1rem);
             --sp-md: clamp(1.25rem, 1rem + 1vw, 2rem);
             --sp-lg: clamp(2rem, 1.5rem + 2vw, 3.5rem);
-            --pad:   clamp(14px, 3vw, 24px);
+            --pad: clamp(16px, 3vw, 22px);
             --safe-b: env(safe-area-inset-bottom, 0px);
             --safe-r: env(safe-area-inset-right, 0px);
             --safe-l: env(safe-area-inset-left, 0px);
 
-            /* Easing */
-            --ease: cubic-bezier(.16,1,.3,1);
+            /* Easing — kurva apple.com */
+            --ease: cubic-bezier(.28, .11, .32, 1);
 
-            /* Legacy aliases (other pages still use these) */
-            --rm-navy:       var(--navy);
-            --rm-navy-soft:  var(--muted);
-            --rm-amber:      var(--accent);
+            /* Legacy aliases (halaman lain masih memakai ini) */
+            --rm-navy: var(--navy);
+            --rm-navy-soft: var(--muted);
+            --rm-amber: var(--accent);
             --rm-amber-deep: var(--accent-deep);
             --rm-amber-glow: var(--accent-glow);
-            --rm-bg:         var(--bg);
-            --rm-surface:    var(--surface);
-            --rm-border:     var(--border);
-            --rm-text:       var(--navy);
-            --rm-text-soft:  var(--muted);
-            --rm-success:    var(--success);
-            --rm-danger:     var(--danger);
-            --rm-radius-sm:  var(--r-md);
-            --rm-radius-md:  var(--r-lg);
-            --rm-shadow-soft:var(--sh-sm);
-            --rm-primary:    var(--em);
-            --rm-card:       var(--surface);
-            --rm-border-c:   var(--border);
+            --rm-bg: var(--bg);
+            --rm-surface: var(--surface);
+            --rm-border: var(--border);
+            --rm-text: var(--navy);
+            --rm-text-soft: var(--muted);
+            --rm-success: var(--success);
+            --rm-danger: var(--danger);
+            --rm-radius-sm: var(--r-md);
+            --rm-radius-md: var(--r-lg);
+            --rm-shadow-soft: var(--sh-sm);
+            --rm-primary: var(--em);
+            --rm-card: var(--surface);
+            --rm-border-c: var(--border);
             --rm-text-soft2: var(--muted);
             --rm-badge-text: var(--em);
-            --rm-space-sm:   var(--sp-sm);
-            --rm-space-md:   var(--sp-md);
-            --rm-space-lg:   var(--sp-lg);
+            --rm-space-sm: var(--sp-sm);
+            --rm-space-md: var(--sp-md);
+            --rm-space-lg: var(--sp-lg);
             --rm-container-pad: var(--pad);
-            --rm-safe-b:     var(--safe-b);
-            --rm-safe-r:     var(--safe-r);
-            --rm-safe-l:     var(--safe-l);
+            --rm-safe-b: var(--safe-b);
+            --rm-safe-r: var(--safe-r);
+            --rm-safe-l: var(--safe-l);
         }
 
         [data-theme="dark"] {
-            --navy:      #E2E8F0;
-            --navy-soft: #CBD5E1;
-            --muted:     #94A3B8;
-            --bg:        #0A1628;
-            --surface:   #111C30;
-            --border:    #1E2D45;
-            --border-2:  #2A3F5C;
-            --em-3:      rgba(15,118,110,.12);
-            --sh-sm:     0 4px 14px rgba(0,0,0,.3);
-            --sh-md:     0 12px 32px rgba(0,0,0,.4);
-            --sh-lg:     0 24px 64px rgba(0,0,0,.5);
+            --navy: #F5F5F7;
+            --navy-soft: #AEAEB2;
+            --muted: #86868B;
+            --bg: #000000;
+            --surface: #1D1D1F;
+            --border: #3A3A3C;
+            --border-2: #48484A;
+            --em-3: rgba(0, 113, 227, .16);
+            --sh-sm: 0 2px 8px rgba(0, 0, 0, .4);
+            --sh-md: 0 8px 24px rgba(0, 0, 0, .5);
+            --sh-lg: 0 16px 40px rgba(0, 0, 0, .6);
 
             /* Legacy aliases */
-            --rm-navy:      var(--navy);
+            --rm-navy: var(--navy);
             --rm-navy-soft: var(--muted);
-            --rm-bg:        var(--bg);
-            --rm-surface:   var(--surface);
-            --rm-border:    var(--border);
-            --rm-text:      var(--navy);
+            --rm-bg: var(--bg);
+            --rm-surface: var(--surface);
+            --rm-border: var(--border);
+            --rm-text: var(--navy);
             --rm-text-soft: var(--muted);
-            --rm-card:      var(--surface);
-            --rm-border-c:  var(--border);
-            --rm-shadow-soft:var(--sh-sm);
+            --rm-card: var(--surface);
+            --rm-border-c: var(--border);
+            --rm-shadow-soft: var(--sh-sm);
         }
 
         /* ─── Base ─── */
-        *, *::before, *::after { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: var(--font-body);
             background: var(--bg);
@@ -153,13 +170,26 @@
             min-height: 100dvh;
             overflow-x: hidden;
             font-variant-numeric: tabular-nums;
+            -webkit-font-smoothing: antialiased;
+            letter-spacing: -0.01em;
             transition: background-color .25s ease, color .25s ease;
         }
-        main { flex: 1; }
-        * { font-family: var(--font-body); }
+
+        main {
+            flex: 1;
+            /* navbar bersifat fixed (lepas dari flow), jadi main butuh
+               padding-top setinggi navbar supaya konten tidak ketutup. */
+            padding-top: 44px;
+        }
+
+        * {
+            font-family: var(--font-body);
+        }
 
         /* ─── Focus ─── */
-        a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+        a:focus-visible,
+        button:focus-visible,
+        [tabindex]:focus-visible {
             outline: 2px solid var(--em);
             outline-offset: 3px;
             border-radius: 6px;
@@ -167,446 +197,715 @@
 
         /* ─── Skip link ─── */
         .rm-skip-link {
-            position: fixed; left: 12px; top: -60px;
-            background: var(--em); color: #fff;
-            padding: 10px 18px; border-radius: 8px;
-            font-weight: 600; font-size: 14px;
-            text-decoration: none; z-index: 2000;
+            position: fixed;
+            left: 12px;
+            top: -60px;
+            background: var(--em);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            z-index: 2000;
             transition: top .2s ease;
         }
-        .rm-skip-link:focus { top: 12px; }
+
+        .rm-skip-link:focus {
+            top: 12px;
+        }
 
         /* ═══════════════════════════════════════════════════════════
-           NAVBAR — Premium floating glass
+           NAVBAR — global nav apple.com: hitam solid, tipis, full width
         ═══════════════════════════════════════════════════════════ */
         .navbar {
-            background: color-mix(in srgb, var(--surface) 90%, transparent) !important;
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding-top: 10px;
-            padding-bottom: 10px;
-            border: 1px solid var(--border);
-            border-radius: var(--r-xl);
-            margin: 14px auto 0;
-            max-width: 1240px;
-            width: calc(100% - 28px);
-            box-shadow: var(--sh-sm);
+            background: var(--nav-bg) !important;
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            height: 44px;
+            border: none;
+            border-bottom: 1px solid var(--nav-border);
+            border-radius: 0;
+            margin: 0;
+            max-width: none;
+            width: 100%;
+            box-shadow: none;
             z-index: 1030;
-            transition: padding .25s var(--ease), box-shadow .25s var(--ease), margin .25s var(--ease), border-radius .25s var(--ease);
+            transition: background-color .25s var(--ease);
         }
 
         .navbar.rm-scrolled {
-            padding-top: 7px;
-            padding-bottom: 7px;
-            margin-top: 8px;
-            box-shadow: var(--sh-md);
+            background: var(--nav-bg-scrolled) !important;
         }
 
-        .navbar > .container {
-            display: flex; align-items: center;
+        .navbar>.container {
+            display: flex;
+            align-items: center;
             justify-content: space-between;
             gap: 10px;
+            height: 44px;
             padding-left: var(--pad);
             padding-right: var(--pad);
+            max-width: 1024px;
         }
 
         .navbar-brand {
             font-family: var(--font-display);
-            font-weight: 800;
-            font-size: clamp(15px, 1.4vw + 9px, 19px);
-            color: var(--navy) !important;
-            display: flex; align-items: center;
-            gap: 10px; margin-right: 0;
-            white-space: nowrap; text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--nav-text) !important;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-right: 0;
+            white-space: nowrap;
+            text-decoration: none;
+            letter-spacing: 0;
         }
 
         .rm-logo-badge {
             position: relative;
-            width: 36px; height: 36px;
+            width: 22px;
+            height: 22px;
             flex-shrink: 0;
-            border-radius: 11px;
-            background: linear-gradient(135deg, var(--em), var(--em-deep));
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-size: 16px;
-            box-shadow: 0 6px 16px var(--em-glow);
+            border-radius: 6px;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--nav-text);
+            font-size: 17px;
+            box-shadow: none;
             overflow: hidden;
         }
 
         .rm-logo-badge::after {
-            content: '';
-            position: absolute; inset: 0;
-            background: linear-gradient(135deg, rgba(255,255,255,.3), transparent 60%);
-            pointer-events: none;
+            content: none;
         }
 
-        .navbar-nav { align-items: center; }
+        .navbar-nav {
+            align-items: center;
+        }
 
         .navbar-nav .nav-link {
             position: relative;
-            color: var(--muted) !important;
-            font-weight: 600;
-            font-size: 14px;
-            padding: 8px 14px !important;
-            border-radius: 10px;
-            transition: color .18s ease, background .18s ease;
+            color: var(--nav-text-soft) !important;
+            font-weight: 400;
+            font-size: 12px;
+            padding: 8px 12px !important;
+            border-radius: 0;
+            transition: color .18s ease;
         }
 
-        .navbar-nav .nav-link::after {
-            content: '';
-            position: absolute;
-            left: 14px; right: 14px; bottom: 4px;
-            height: 2px; border-radius: 2px;
-            background: var(--em);
-            transform: scaleX(0); transform-origin: left;
-            transition: transform .22s var(--ease);
+        .navbar-nav .nav-link:hover {
+            color: var(--nav-text) !important;
+            background: transparent;
         }
-
-        .navbar-nav .nav-link:hover { color: var(--navy) !important; background: var(--bg); }
-        .navbar-nav .nav-link:hover::after { transform: scaleX(1); }
 
         .navbar-nav .nav-link.active {
-            color: var(--em) !important;
-            background: var(--em-3);
-            font-weight: 700;
+            color: var(--nav-text) !important;
+            background: transparent;
+            font-weight: 600;
         }
-        .navbar-nav .nav-link.active::after { transform: scaleX(1); }
-        .navbar-nav .nav-link i { margin-right: 5px; }
 
-        /* CTA nav button */
+        [data-theme="dark"] .navbar-nav .nav-link.active {
+            color: var(--nav-text) !important;
+        }
+
+        .navbar-nav .nav-link i {
+            display: none;
+            /* apple.com global nav tidak memakai ikon di teks nav */
+        }
+
+        /* CTA nav — link biru bergaya apple.com, bukan tombol besar */
         .nav-cta {
-            display: inline-flex; align-items: center; gap: 6px;
-            background: linear-gradient(135deg, var(--em), var(--em-deep));
-            color: #fff !important; font-weight: 700; font-size: 13.5px;
-            padding: 9px 18px; border-radius: var(--r-sm);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: transparent;
+            color: #2997FF !important;
+            font-weight: 400;
+            font-size: 12px;
+            padding: 8px 4px;
+            border-radius: 0;
             text-decoration: none;
-            box-shadow: 0 6px 16px var(--em-glow);
-            transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+            box-shadow: none;
+            transition: opacity .2s var(--ease);
         }
-        .nav-cta:hover { color: #fff !important; transform: translateY(-2px); box-shadow: 0 10px 24px var(--em-glow); }
 
-        .rm-nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .nav-cta::after {
+            content: '\203A';
+            font-size: 13px;
+            transform: translateY(-1px);
+        }
 
-        /* Theme toggle */
+        .nav-cta:hover {
+            color: #2997FF !important;
+            opacity: .7;
+        }
+
+        .rm-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        /* Theme toggle — ghost circle, tema gelap navbar */
         .rm-theme-toggle {
-            position: relative; overflow: hidden;
-            width: 38px; height: 38px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            color: var(--muted);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 16px; cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: var(--nav-text-soft);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            cursor: pointer;
             transition: all .2s ease;
         }
-        .rm-theme-toggle:hover { color: var(--em); border-color: var(--em); }
-        .rm-theme-toggle:active { transform: scale(.92); }
-        .rm-theme-toggle #rmThemeIcon { display: inline-block; transition: transform .35s cubic-bezier(.34,1.56,.64,1); }
-        .rm-theme-toggle.rm-spin #rmThemeIcon { transform: rotate(180deg) scale(1.1); }
 
-        /* Hamburger */
-        .rm-hamburger {
-            width: 38px; height: 38px; padding: 0;
-            border-radius: 10px; border: 1px solid var(--border);
-            background: var(--bg);
-            display: inline-flex; align-items: center; justify-content: center;
+        .rm-theme-toggle:hover {
+            color: var(--nav-text);
+            background: rgba(255, 255, 255, .08);
         }
-        .rm-hamburger:hover { border-color: var(--em); }
-        .rm-hamburger-box { width: 18px; height: 14px; position: relative; display: inline-block; }
+
+        .rm-theme-toggle:active {
+            transform: scale(.92);
+        }
+
+        .rm-theme-toggle #rmThemeIcon {
+            display: inline-block;
+            transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
+        }
+
+        .rm-theme-toggle.rm-spin #rmThemeIcon {
+            transform: rotate(180deg) scale(1.1);
+        }
+
+        /* Hamburger — ghost circle */
+        .rm-hamburger {
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rm-hamburger:hover {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .rm-hamburger-box {
+            width: 16px;
+            height: 12px;
+            position: relative;
+            display: inline-block;
+        }
+
         .rm-hamburger-inner,
         .rm-hamburger-inner::before,
         .rm-hamburger-inner::after {
-            position: absolute; left: 0; width: 18px; height: 2px;
-            border-radius: 2px; background: var(--navy);
+            position: absolute;
+            left: 0;
+            width: 16px;
+            height: 1.5px;
+            border-radius: 2px;
+            background: var(--nav-text);
             transition: transform .28s ease, opacity .2s ease, top .28s ease, background-color .2s ease;
         }
-        .rm-hamburger-inner { top: 6px; }
-        .rm-hamburger-inner::before { content: ''; top: -6px; }
-        .rm-hamburger-inner::after  { content: ''; top: 6px; }
-        .rm-hamburger[aria-expanded="true"] .rm-hamburger-inner { background: transparent; }
-        .rm-hamburger[aria-expanded="true"] .rm-hamburger-inner::before { top: 0; transform: rotate(45deg); background: var(--em); }
-        .rm-hamburger[aria-expanded="true"] .rm-hamburger-inner::after  { top: 0; transform: rotate(-45deg); background: var(--em); }
+
+        .rm-hamburger-inner {
+            top: 5px;
+        }
+
+        .rm-hamburger-inner::before {
+            content: '';
+            top: -5px;
+        }
+
+        .rm-hamburger-inner::after {
+            content: '';
+            top: 5px;
+        }
+
+        .rm-hamburger[aria-expanded="true"] .rm-hamburger-inner {
+            background: transparent;
+        }
+
+        .rm-hamburger[aria-expanded="true"] .rm-hamburger-inner::before {
+            top: 0;
+            transform: rotate(45deg);
+            background: var(--nav-text);
+        }
+
+        .rm-hamburger[aria-expanded="true"] .rm-hamburger-inner::after {
+            top: 0;
+            transform: rotate(-45deg);
+            background: var(--nav-text);
+        }
 
         @media (max-width: 991.98px) {
-            .navbar-collapse { margin-top: 12px; }
-            .navbar-collapse.show, .navbar-collapse.collapsing {
-                background: var(--surface); border: 1px solid var(--border);
-                border-radius: var(--r-md); box-shadow: var(--sh-sm); padding: 10px;
+            .navbar-collapse {
+                margin-top: 0;
             }
-            .navbar-nav { align-items: stretch; }
-            .navbar-nav .nav-item + .nav-item { margin-top: 3px; }
-            .navbar-nav .nav-link { padding: 13px 14px !important; font-size: 15px; min-height: 44px; display: flex; align-items: center; }
-            .navbar-nav .nav-link::after { display: none; }
+
+            .navbar-collapse.show,
+            .navbar-collapse.collapsing {
+                background: var(--nav-bg-scrolled);
+                border: none;
+                border-radius: 0;
+                box-shadow: var(--sh-md);
+                padding: 6px 4px;
+            }
+
+            .navbar-nav {
+                align-items: stretch;
+            }
+
+            .navbar-nav .nav-item+.nav-item {
+                margin-top: 1px;
+                border-top: 1px solid var(--nav-border);
+            }
+
+            .navbar-nav .nav-link {
+                padding: 13px 14px !important;
+                font-size: 15px;
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                border-radius: 0;
+            }
         }
 
         @media (max-width: 767.98px) {
             .navbar {
-                border-radius: 0; margin: 0; width: 100%;
-                border-left: none; border-right: none; border-top: none;
-                padding-left: var(--safe-l); padding-right: var(--safe-r);
+                padding-left: var(--safe-l);
+                padding-right: var(--safe-r);
             }
         }
 
         /* ═══════════════════════════════════════════════════════════
-           CAR CARDS — legacy global styles
+           CAR CARDS — legacy global styles, gaya kartu produk apple.com
         ═══════════════════════════════════════════════════════════ */
         .car-card {
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--r-md);
-            overflow: hidden; color: var(--navy);
-            transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+            border: none;
+            border-radius: var(--r-xl);
+            overflow: hidden;
+            color: var(--navy);
+            transition: transform .3s var(--ease), box-shadow .3s var(--ease);
         }
-        .car-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(15,118,110,.4);
-            box-shadow: 0 20px 40px -18px rgba(15,118,110,.25);
-        }
-        .car-card img { height: 180px; object-fit: cover; width: 100%; }
 
-        @media (hover: none) { .car-card:hover { transform: none; } }
+        .car-card:hover {
+            transform: translateY(-2px);
+            border-color: transparent;
+            box-shadow: var(--sh-md);
+        }
+
+        .car-card img {
+            height: 180px;
+            object-fit: cover;
+            width: 100%;
+        }
+
+        @media (hover: none) {
+            .car-card:hover {
+                transform: none;
+            }
+        }
 
         /* ═══════════════════════════════════════════════════════════
            SKELETON
         ═══════════════════════════════════════════════════════════ */
         .rm-skeleton {
-            position: relative; overflow: hidden;
-            background: var(--border); border-radius: 8px;
-            color: transparent !important; pointer-events: none;
+            position: relative;
+            overflow: hidden;
+            background: var(--border);
+            border-radius: 8px;
+            color: transparent !important;
+            pointer-events: none;
         }
+
         .rm-skeleton::after {
-            content: ''; position: absolute; inset: 0;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .5), transparent);
             animation: rmShimmer 1.4s infinite;
         }
+
         [data-theme="dark"] .rm-skeleton::after {
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,.06), transparent);
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .06), transparent);
         }
-        @keyframes rmShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+        @keyframes rmShimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
 
         /* ═══════════════════════════════════════════════════════════
            RIPPLE
         ═══════════════════════════════════════════════════════════ */
         .rm-ripple {
-            position: absolute; border-radius: 50%;
-            background: rgba(255,255,255,.5);
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .5);
             transform: scale(0);
             animation: rmRipple .55s ease-out forwards;
             pointer-events: none;
         }
-        @keyframes rmRipple { to { transform: scale(2.8); opacity: 0; } }
+
+        @keyframes rmRipple {
+            to {
+                transform: scale(2.8);
+                opacity: 0;
+            }
+        }
 
         /* ═══════════════════════════════════════════════════════════
-           BACK TO TOP
+           BACK TO TOP — pill hitam bergaya apple.com
         ═══════════════════════════════════════════════════════════ */
         .rm-top-btn {
             --rm-progress: 0;
             position: fixed;
             bottom: calc(22px + var(--safe-b));
             right: calc(22px + var(--safe-r));
-            width: 46px; height: 46px; border-radius: 50%;
-            background:
-                linear-gradient(var(--surface), var(--surface)) content-box,
-                conic-gradient(var(--em) calc(var(--rm-progress) * 1%), var(--border) 0);
-            padding: 3px; border: none;
-            color: var(--em); font-size: 18px;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 10px 24px -8px var(--em-glow);
-            opacity: 0; visibility: hidden; transform: translateY(10px);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #1D1D1F;
+            padding: 0;
+            border: none;
+            color: #fff;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--sh-md);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
             transition: opacity .25s ease, visibility .25s ease, transform .25s ease, box-shadow .25s ease;
             z-index: 999;
         }
-        .rm-top-btn.show { opacity: 1; visibility: visible; transform: translateY(0); }
-        .rm-top-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -8px var(--em-glow); }
-        .rm-top-btn:active { transform: translateY(-1px) scale(.94); }
+
+        .rm-top-btn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .rm-top-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .rm-top-btn:active {
+            transform: translateY(-1px) scale(.94);
+        }
 
         /* ═══════════════════════════════════════════════════════════
-           FOOTER — Premium dark emerald
+           FOOTER — abu-abu terang khas apple.com, hairline, teks kecil
         ═══════════════════════════════════════════════════════════ */
         footer.rm-footer {
-            background: var(--navy-soft, #1E293B);
-            color: #94A3B8;
+            background: var(--surface);
+            color: var(--muted);
             padding-top: var(--sp-lg);
-            border-top: none;
+            border-top: 1px solid var(--border);
             position: relative;
             overflow: hidden;
         }
 
-        [data-theme="dark"] footer.rm-footer { background: #080F1E; }
-
-        footer.rm-footer::before {
-            content: '';
-            position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, var(--em), var(--em-2), var(--accent));
-        }
-        .dropdown-menu{
-    border:none;
-    border-radius:18px;
-    padding:10px;
-    min-width:240px;
-    box-shadow:0 15px 45px rgba(0,0,0,.12);
-    animation:dropdownFade .25s ease;
-}
-
-.dropdown-item{
-    border-radius:12px;
-    padding:10px 14px;
-    font-weight:500;
-    transition:.2s;
-}
-
-.dropdown-item:hover{
-    background:#F0FDF4;
-    color:#0F766E;
-    transform:translateX(5px);
-}
-
-@keyframes dropdownFade{
-    from{
-        opacity:0;
-        transform:translateY(10px);
-    }
-    to{
-        opacity:1;
-        transform:translateY(0);
-    }
-}
-        footer.rm-footer::after {
-            content: '';
-            position: absolute;
-            top: -120px; right: -120px;
-            width: 400px; height: 400px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(15,118,110,.12), transparent 70%);
-            pointer-events: none;
+        .dropdown-menu {
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            padding: 6px;
+            min-width: 220px;
+            box-shadow: var(--sh-md);
+            animation: dropdownFade .2s ease;
         }
 
-        .rm-footer-grid{
-    display:grid;
-    grid-template-columns:2fr repeat(4,1fr);
-    gap:var(--sp-lg) var(--sp-md);
-}
+        .dropdown-item {
+            border-radius: var(--r-sm);
+            padding: 9px 14px;
+            font-weight: 400;
+            font-size: 13px;
+            color: var(--navy);
+            transition: .18s;
+        }
 
-        .rm-footer-grid > div { display: flex; flex-direction: column; align-items: flex-start; }
+        .dropdown-item:hover {
+            background: var(--surface);
+            color: var(--em);
+        }
+
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .rm-footer-grid {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            gap: var(--sp-lg) var(--sp-md);
+        }
+
+        .rm-footer-grid>div {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
 
         .rm-footer .rm-footer-brand {
             font-family: var(--font-display);
-            font-weight: 800; font-size: 18px;
-            color: #fff;
-            display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
         }
 
-        .rm-footer p { font-size: 14px; max-width: 300px; line-height: 1.65; color: #94A3B8; }
+        .rm-footer .rm-footer-brand .rm-logo-badge {
+            color: var(--navy);
+        }
+
+        .rm-footer p {
+            font-size: 12px;
+            max-width: 300px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
 
         .rm-footer h6 {
-            font-family: var(--font-display); color: #fff;
-            font-weight: 700; font-size: 13px;
-            letter-spacing: .05em; margin-bottom: 18px;
+            font-family: var(--font-display);
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0;
+            margin-bottom: 14px;
         }
 
         .rm-footer a {
-            color: #94A3B8; text-decoration: none;
-            font-size: 14px; transition: color .18s ease;
-            display: inline-block; width: fit-content;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 12px;
+            transition: color .18s ease;
+            display: inline-block;
+            width: fit-content;
         }
-        .rm-footer a:hover { color: var(--em-2); }
+
+        .rm-footer a:hover {
+            color: var(--navy);
+            text-decoration: underline;
+        }
 
         .rm-footer .rm-social {
-            position: relative; overflow: hidden;
-            width: 36px; height: 36px; border-radius: 10px;
-            background: rgba(255,255,255,.06);
-            border: 1px solid rgba(255,255,255,.1);
-            display: inline-flex; align-items: center; justify-content: center;
-            color: #94A3B8;
+            position: relative;
+            overflow: hidden;
+            width: 30px;
+            height: 30px;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted);
+            font-size: 13px;
             transition: all .18s ease;
         }
+
         .rm-footer .rm-social:hover {
-            color: #fff;
-            background: var(--em);
-            border-color: transparent;
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px -8px var(--em-glow);
+            color: var(--navy);
+            background: var(--bg);
+            border-color: var(--border-2);
+            transform: none;
         }
 
         .rm-footer-newsletter {
-            display: flex; gap: 8px; margin-top: 16px; width: 100%;
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            width: 100%;
         }
+
         .rm-footer-newsletter input {
-            flex: 1; padding: 10px 14px;
-            background: rgba(255,255,255,.07);
-            border: 1px solid rgba(255,255,255,.12);
-            border-radius: var(--r-sm); color: #fff;
-            font-size: 13.5px; outline: none;
+            flex: 1;
+            padding: 9px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--navy);
+            font-size: 12.5px;
+            outline: none;
             transition: border-color .18s ease;
             min-width: 0;
         }
-        .rm-footer-newsletter input::placeholder { color: #64748B; }
-        .rm-footer-newsletter input:focus { border-color: var(--em-2); }
+
+        .rm-footer-newsletter input::placeholder {
+            color: var(--muted);
+        }
+
+        .rm-footer-newsletter input:focus {
+            border-color: var(--em);
+        }
+
         .rm-footer-newsletter button {
-            padding: 10px 16px;
-            background: var(--em); color: #fff;
-            border: none; border-radius: var(--r-sm);
-            font-size: 13px; font-weight: 700; cursor: pointer;
-            transition: background .18s ease;
+            padding: 9px 16px;
+            background: var(--navy);
+            color: var(--bg);
+            border: none;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity .18s ease;
             white-space: nowrap;
         }
-        .rm-footer-newsletter button:hover { background: var(--em-deep); }
+
+        .rm-footer-newsletter button:hover {
+            opacity: .8;
+        }
 
         .rm-footer-bottom {
-            border-top: 1px solid rgba(255,255,255,.07);
+            border-top: 1px solid var(--border);
             margin-top: 48px;
-            padding: 18px var(--pad);
-            padding-bottom: calc(18px + var(--safe-b));
-            font-size: 13px; color: #475569;
-            display: flex; align-items: center;
-            justify-content: space-between; flex-wrap: wrap; gap: 8px;
+            padding: 16px var(--pad);
+            padding-bottom: calc(16px + var(--safe-b));
+            font-size: 11.5px;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
         }
 
-        .rm-footer-badges { display: flex; gap: 8px; flex-wrap: wrap; }
-        .rm-footer-badge {
-            display: inline-flex; align-items: center; gap: 5px;
-            font-size: 11px; font-weight: 600; color: #64748B;
-            background: rgba(255,255,255,.05);
-            border: 1px solid rgba(255,255,255,.08);
-            padding: 4px 10px; border-radius: 999px;
+        .rm-footer-badges {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
         }
-        .rm-footer-badge i { color: var(--em-2); }
+
+        .rm-footer-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11.5px;
+            font-weight: 400;
+            color: var(--muted);
+            background: transparent;
+            border: none;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        .rm-footer-badge:not(:last-child)::after {
+            content: '';
+        }
+
+        .rm-footer-badge i {
+            color: var(--muted);
+            font-size: 11px;
+        }
 
         @media (max-width: 991.98px) {
-            .rm-footer-grid { grid-template-columns: 1fr 1fr; }
+            .rm-footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
         }
 
         @media (max-width: 575.98px) {
-            .rm-footer-grid { grid-template-columns: 1fr; }
-            .rm-footer-bottom { justify-content: flex-start; }
+            .rm-footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rm-footer-bottom {
+                justify-content: flex-start;
+            }
         }
 
         /* ═══════════════════════════════════════════════════════════
            SCROLLBAR
         ═══════════════════════════════════════════════════════════ */
-        ::-webkit-scrollbar { width: 5px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--em-2); }
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-2);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--muted);
+        }
 
         /* ═══════════════════════════════════════════════════════════
            REDUCED MOTION
         ═══════════════════════════════════════════════════════════ */
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { transition: none !important; animation: none !important; }
-            .rm-skeleton::after { animation: none; }
-            .rm-ripple { display: none; }
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+
+            .rm-skeleton::after {
+                animation: none;
+            }
+
+            .rm-ripple {
+                display: none;
+            }
         }
 
-        @stack('styles')
     </style>
+    @stack('styles')
 </head>
 
 <body>
     <a href="#main-content" class="rm-skip-link">Lewati ke konten utama</a>
 
     <!-- ── NAVBAR ── -->
-    <nav class="navbar navbar-expand-lg sticky-top" id="rmNavbar">
+    <nav class="navbar navbar-expand-lg" id="rmNavbar">
         <div class="container">
             <a class="navbar-brand" href="{{ route('public.home') }}">
                 <span class="rm-logo-badge"><i class="bi bi-car-front-fill"></i></span>
@@ -627,41 +926,39 @@
                             <i class="bi bi-grid-3x3-gap"></i>Armada
                         </a>
                     </li>
+
                     <li class="nav-item dropdown">
-    <a class="nav-link dropdown-toggle {{ request()->routeIs('terms') || request()->routeIs('privacy') || request()->routeIs('faq') ? 'active' : '' }}"
-       href="#"
-       role="button"
-       data-bs-toggle="dropdown"
-       aria-expanded="false">
-        <i class="bi bi-file-earmark-text"></i>
-        Informasi
-    </a>
+                        <a class="nav-link dropdown-toggle {{ request()->routeIs('terms') || request()->routeIs('privacy') || request()->routeIs('faq') ? 'active' : '' }}"
+                            href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-file-earmark-text"></i>
+                            Informasi
+                        </a>
 
-    <ul class="dropdown-menu shadow border-0 rounded-4">
+                        <ul class="dropdown-menu shadow border-0 rounded-4">
 
-        <li>
-            <a class="dropdown-item" href="{{ route('terms') }}">
-                <i class="bi bi-file-earmark-text me-2 text-success"></i>
-                Syarat & Ketentuan
-            </a>
-        </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('terms') }}">
+                                    <i class="bi bi-file-earmark-text me-2" style="color:var(--em);"></i>
+                                    Syarat & Ketentuan
+                                </a>
+                            </li>
 
-        <li>
-            <a class="dropdown-item" href="{{ route('privacy') }}">
-                <i class="bi bi-shield-lock me-2 text-primary"></i>
-                Kebijakan Privasi
-            </a>
-        </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('privacy') }}">
+                                    <i class="bi bi-shield-lock me-2" style="color:var(--em);"></i>
+                                    Kebijakan Privasi
+                                </a>
+                            </li>
 
-        <li>
-            <a class="dropdown-item" href="{{ route('faq') }}">
-                <i class="bi bi-question-circle me-2 text-warning"></i>
-                FAQ
-            </a>
-        </li>
+                            <li>
+                                <a class="dropdown-item" href="{{ route('faq') }}">
+                                    <i class="bi bi-question-circle me-2" style="color:var(--em);"></i>
+                                    FAQ
+                                </a>
+                            </li>
 
-    </ul>
-</li>
+                        </ul>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link {{ request()->routeIs('public.about') ? 'active' : '' }}"
                             href="{{ route('public.about') }}">
@@ -669,8 +966,9 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('admin.dashboard') }}">
-                            <i class="bi bi-speedometer2"></i>Admin
+                        <a class="nav-link {{ request()->routeIs('public.contact') ? 'active' : '' }}"
+                            href="{{ route('public.contact') }}">
+                            <i class="bi bi-telephone"></i>Hubungi Kami
                         </a>
                     </li>
                 </ul>
@@ -678,7 +976,7 @@
 
             <div class="rm-nav-actions">
                 <a href="{{ route('public.cars.index') }}" class="nav-cta d-none d-lg-inline-flex">
-                    <i class="bi bi-calendar-check"></i> Sewa Sekarang
+                    Sewa Sekarang
                 </a>
                 <button class="rm-theme-toggle" id="rmThemeToggle" aria-label="Ganti mode gelap/terang">
                     <i class="bi bi-moon-stars-fill" id="rmThemeIcon"></i>
@@ -707,7 +1005,8 @@
                         <span class="rm-logo-badge"><i class="bi bi-car-front-fill"></i></span>
                         DriveX
                     </div>
-                    <p class="mb-4">Sewa kendaraan premium dengan armada terawat, proses cepat, dan layanan 24 jam — kapan pun dan di mana pun Anda butuhkan.</p>
+                    <p class="mb-4">Sewa kendaraan premium dengan armada terawat, proses cepat, dan layanan 24 jam —
+                        kapan pun dan di mana pun Anda butuhkan.</p>
                     <div class="d-flex gap-2">
                         <a href="#" class="rm-social" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
                         <a href="#" class="rm-social" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
@@ -720,79 +1019,74 @@
                     </div>
                 </div>
                 <!-- Links -->
-<div>
-    <h6>Navigasi</h6>
-    <ul class="list-unstyled d-flex flex-column gap-2">
-        <li><a href="{{ route('public.home') }}">Beranda</a></li>
-        <li><a href="{{ route('public.cars.index') }}">Armada</a></li>
-        <li><a href="{{ route('public.about') }}">Tentang Kami</a></li>
-        <li><a href="{{ route('admin.dashboard') }}">Portal Admin</a></li>
-    </ul>
-</div>
+                <div>
+                    <h6>Navigasi</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="{{ route('public.home') }}">Beranda</a></li>
+                        <li><a href="{{ route('public.cars.index') }}">Armada</a></li>
+                        <li><a href="{{ route('public.about') }}">Tentang Kami</a></li>
+                    </ul>
+                </div>
 
-<!-- Informasi -->
-<div>
-    <h6>Informasi</h6>
-    <ul class="list-unstyled d-flex flex-column gap-2">
-        <li>
-            <a href="{{ route('terms') }}">
-                <i class="bi bi-file-earmark-text me-2"></i>
-                Syarat & Ketentuan
-            </a>
-        </li>
+                <!-- Informasi -->
+                <div>
+                    <h6>Informasi</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li>
+                            <a href="{{ route('terms') }}">
+                                Syarat & Ketentuan
+                            </a>
+                        </li>
 
-        <li>
-            <a href="{{ route('privacy') }}">
-                <i class="bi bi-shield-lock me-2"></i>
-                Kebijakan Privasi
-            </a>
-        </li>
+                        <li>
+                            <a href="{{ route('privacy') }}">
+                                Kebijakan Privasi
+                            </a>
+                        </li>
 
-        <li>
-            <a href="{{ route('faq') }}">
-                <i class="bi bi-question-circle me-2"></i>
-                FAQ
-            </a>
-        </li>
+                        <li>
+                            <a href="{{ route('faq') }}">
+                                FAQ
+                            </a>
+                        </li>
 
-        <li>
-            <a href="{{ route('public.contact') }}">
-                <i class="bi bi-headset me-2"></i>
-                Hubungi Kami
-            </a>
-        </li>
-    </ul>
-</div>
+                        <li>
+                            <a href="{{ route('public.contact') }}">
+                                Hubungi Kami
+                            </a>
+                        </li>
+                    </ul>
+                </div>
 
-<!-- Layanan -->
-<div>
-    <h6>Layanan</h6>
-    <ul class="list-unstyled d-flex flex-column gap-2">
-        <li><a href="#">Sewa Harian</a></li>
-        <li><a href="#">Sewa Bulanan</a></li>
-        <li><a href="#">Antar Jemput</a></li>
-        <li><a href="#">Driver Profesional</a></li>
-    </ul>
-</div>
+                <!-- Layanan -->
+                <div>
+                    <h6>Layanan</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#">Sewa Harian</a></li>
+                        <li><a href="#">Sewa Bulanan</a></li>
+                        <li><a href="#">Antar Jemput</a></li>
+                        <li><a href="#">Driver Profesional</a></li>
+                    </ul>
+                </div>
 
-<!-- Kontak -->
-<div>
-    <h6>Kontak</h6>
-    <ul class="list-unstyled d-flex flex-column gap-2" style="color:#94A3B8;font-size:14px;">
-        <li><i class="bi bi-telephone me-2"></i>+62 812-3456-7890</li>
-        <li><i class="bi bi-envelope me-2"></i>info@drivex.id</li>
-        <li><i class="bi bi-geo-alt me-2"></i>Jakarta, Indonesia</li>
-        <li><i class="bi bi-clock me-2"></i>24/7 Customer Service</li>
-    </ul>
-</div>
+                <!-- Kontak -->
+                <div>
+                    <h6>Kontak</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2" style="color:var(--muted);font-size:12px;">
+                        <li>+62 812-3456-7890</li>
+                        <li>info@drivex.id</li>
+                        <li>Jakarta, Indonesia</li>
+                        <li>24/7 Customer Service</li>
+                    </ul>
+                </div>
             </div>
 
             <div class="rm-footer-bottom">
-                <span>&copy; {{ date('Y') }} DriveX. Seluruh hak dilindungi.</span>
+                <span>&copy; {{ date('Y') }} DriveX. Seluruh hak dilindungi. <a href="{{ route('admin.dashboard') }}" style="color:var(--muted); text-decoration:none; margin-left:6px;" aria-label="Admin Portal">Admin</a></span>
                 <div class="rm-footer-badges">
-                    <span class="rm-footer-badge"><i class="bi bi-shield-check"></i>Full Asuransi</span>
-                    <span class="rm-footer-badge"><i class="bi bi-award"></i>Terpercaya</span>
-                    <span class="rm-footer-badge"><i class="bi bi-lock"></i>Pembayaran Aman</span>
+                    <span class="rm-footer-badge">Full Asuransi</span>
+                    <span class="rm-footer-badge">Terpercaya</span>
+                    <span class="rm-footer-badge">Pembayaran Aman</span>
                 </div>
             </div>
         </div>
@@ -841,7 +1135,7 @@
                 if (icon) {
                     icon.className = theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill';
                 }
-                if (meta) meta.content = theme === 'dark' ? '#0A1628' : '#F8FAFC';
+                if (meta) meta.content = theme === 'dark' ? '#000000' : '#FFFFFF';
             }
             applyTheme(document.documentElement.getAttribute('data-theme') || 'light');
             if (toggle) {
@@ -871,45 +1165,44 @@
 
         /* ── Flash message toast (session success/error) ── */
         @if(session('success'))
-        Swal.fire({
-            icon: 'success',
-            title: 'Berhasil!',
-            text: @json(session('success')),
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true
-        });
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil!',
+                text: @json(session('success')),
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
         @endif
 
         @if(session('error'))
-        Swal.fire({
-            icon: 'error',
-            title: 'Gagal!',
-            text: @json(session('error')),
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true
-        });
+            Swal.fire({
+                icon: 'error',
+                title: 'Gagal!',
+                text: @json(session('error')),
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true
+            });
         @endif
 
         @if($errors->any())
-        Swal.fire({
-            icon: 'warning',
-            title: 'Periksa kembali form Anda',
-            html: `@foreach($errors->all() as $error){{ $error }}<br>@endforeach`,
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            timer: 4000,
-            timerProgressBar: true
-        });
+            Swal.fire({
+                icon: 'warning',
+                title: 'Periksa kembali form Anda',
+                html: `@foreach($errors->all() as $error){{ $error }}<br>@endforeach`,
+                toast: true,
+                position: 'top-end',
+                showConfirmButton: false,
+                timer: 4000,
+                timerProgressBar: true
+            });
         @endif
     </script>
 
     @stack('scripts')
 </body>
-</html>
